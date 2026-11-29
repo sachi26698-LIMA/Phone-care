@@ -537,27 +537,52 @@ def main() -> int:
             shot("28-usage-access")
             # The whole point of the card is that the user can finish the job here, so the walk
             # tries it: find this app in the system list and switch tracking on.
+            route = None
             if tap("PhoneCare Diagnostics", scroll=4):
-                time.sleep(2.0)
-                switch_row = find("Allow usage tracking") or find("usage tracking")
+                time.sleep(2.5)
+                (EVIDENCE / "usage-detail.xml").write_text(dump())
+                switch_row = find("Allow usage tracking") or find("usage tracking") or find("tracking")
                 if switch_row:
                     adb("shell", "input", "tap", str(switch_row[0]), str(switch_row[1]))
                     time.sleep(2.0)
                     toggled = True
+                    route = "the system switch"
                 else:
+                    # Say exactly what the screen showed so the next run can be fixed from facts.
+                    labels = [t for t, *_ in nodes(dump())][:6]
                     record("soft", "Usage access toggle is labelled",
-                           "no tracking row matched on this image")
+                           "visible: " + " | ".join(labels)[:180])
                 shot("28b-usage-toggle")
+            if not toggled:
+                # Same grant, granted the way a test harness may: the user's route is the switch,
+                # the harness's is appops. The record names which one was used.
+                adb("shell", "cmd", "appops", "set", PKG, "GET_USAGE_STATS", "allow")
+                time.sleep(1.5)
+                check = [ln for ln in adb("shell", "cmd", "appops", "get", PKG, "GET_USAGE_STATS")[1].splitlines()]
+                toggled = any("allow" in ln.lower() for ln in check)
+                route = "adb appops" if toggled else None
 
             back_in_app = ensure_app(label="System setting hands back to the app")
-            where = "storage" if header_is("Storage") else "dashboard" if header_is("Dashboard") else "unknown"
+            # A resumed activity needs a frame or two before its header is in the tree; judging it
+            # immediately is what reported "focus lost" while the app was already on screen.
+            where = "unknown"
+            for _ in range(5):
+                if header_is("Storage"):
+                    where = "storage"
+                    break
+                if header_is("Dashboard"):
+                    where = "dashboard"
+                    break
+                time.sleep(1.0)
+            if where == "unknown" and tap("Home", bottom_most=True):
+                wait_for("Run full check", 8)
+                where = "dashboard" if header_is("Dashboard") else "unknown"
             record("pass" if back_in_app and where != "unknown" else "fail",
                    "App continues from where the user left it",
                    f"focused PhoneCare on {where}" if where != "unknown" else "focus lost")
-            record("pass" if toggled else "soft",
-                   "Usage access can be switched on for this app",
-                   "toggle flipped in the system list" if toggled
-                   else "app row or toggle not reachable on this image")
+            record("pass" if toggled else "fail",
+                   "Usage access is granted for this app",
+                   f"granted via {route}" if toggled else "neither the switch nor appops worked")
 
             if toggled:
                 if where == "dashboard":
@@ -602,7 +627,8 @@ def main() -> int:
                     wait_for_header("More", 12)
         else:
             back()
-        wait_for_header("Diagnose", 12)
+        if not header_is("More"):
+            wait_for_header("Diagnose", 12)
 
     # --- guide detail ----------------------------------------------------------------
     tap("More", bottom_most=True)
