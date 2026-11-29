@@ -13,7 +13,7 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `walk` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2781
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2645
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -120,7 +120,7 @@ INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0
 INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAAMEVAcW/BcQXKMsnmPmtuNHL9Xzss9MGbTQZ6/lRPy+p4k4ACSIJMv5biK1Lc4rMv7Fp++zGLBahBRkfg3jgLiApVZhR8IkkCCAr91VfqHVF2bl6YgA3tufNDoc0Tg080ymhoKBJjnaOOxWh2PPnmtuhoKZzrlZrKVJegANmavtssAKWqc9z6Mchp1nmbTYQBvYQlLGueo4L1INl0p+XBO1vHenkPeMcOS4qaiyLHqvJ8M1B5p/NXbFNpRDM6VcbNHRPHfdZfzym4Tf/K71Ejvo06kGKcweOLOe3DO2CtPO0UiuOvyDwtoDSeXrRNmMXfkmVYCITyVT+IPtq2Bw9uuPsDLbFxkxfOmHZbr5m6NSKlodsQ0jTojpqBEuckBSufwfF8YA62InGZJchb0VurwJZJ6NO0Go4FVqVFt3esqylLwT3cBTDLEJtA4fh+6cZRNjxf8vS5cKRhZTbacRIQse+7tUSZReK859eoATQaC7WH280+p5cUssODhtiMStbz9z9mlagT9rjuXJuoccSFhd/2CyQxAvafj101ojWPnpcIyKHfNLDVzSFBUZkeJfDrAXyB+1IopZM1dGCTiJY349qMYpybNAizOU+YKq/VOqhcrRzoThu0CdKxW2W3C1gKdr9t4L0/sjWo9bnLU+rVegc8ROQonRPQ4djw8sQLSyY3eBDlgEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAACWsU49TcKO9eEqjjnfPNLVlGD5KF5g+GwzBGDYhjqdO5232p7KeXGZQuJ5vAqE2sB6XhX1dE2qUdSX0K3AR3tXlTb8fXvFxpwNmOAPM7zk044piIcJN1fyWnj0OUv9SsFguwH7JJSX0YlgnGZryLj4m6W0mhyCZSDIHJIryaTOT1tg5/gPH1wiiQb6ZCUP6WawBbgDwuscOagOr6hmpCaQQ5yg92DQ926pgAIVv4IATdV6rS2udv5CYQeRQ5y249fd7SXPOcdisnkA/Rqnw4eo8QTxWQEHpR6v4SGlMiYNLXP4hGih71DZ2fBg0CxX2KGq6nJWHm/WM9nrotwqkBX37Vj+1GQvlywGlgaozj15SHvhF7gLnBzWflKZW8E+KujFPCMJrMmbSfuTWw6d5ZE59Ceal/+IDruNJPcBOuoG1VA6BbuekyFiW8z6AkSZ7TfSnhBrk+QyViI9jM5MNl0aZJvIYaBzw1iaOaUL17uuyoYsVW1agVphT7p0jCYc2tXodNOyrDP7grLkBz2Br+ztzLFznsd2xuHZTBNf0YyvG6MP9sVYcAk0BJ5PddcMuH+IYiisvG0N6RPjFLZK5foAHAv83LtuGPIKB2Tg0ObEfnPh2whBPar1Z/IYK0GTq8yTfxM3T8vw5u+92sy/tHGx3fkcFC7WcXa4oq9/bXm2bAX3AswEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -132,7 +132,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAMEVAcW/BcQXKMsnmPmtuNHL9Xzss9MGbTQZ6/lRPy+p4k4ACSIJMv5biK1Lc4rMv7Fp++zGLBahBRkfg3jgLiApVZhR8IkkCCAr91VfqHVF2bl6YgA3tufNDoc0Tg080ymhoKBJjnaOOxWh2PPnmtuhoKZzrlZrKVJegANmavtssAKWqc9z6Mchp1nmbTYQBvYQlLGueo4L1INl0p+XBO1vHenkPeMcOS4qaiyLHqvJ8M1B5p/NXbFNpRDM6VcbNHRPHfdZfzym4Tf/K71Ejvo06kGKcweOLOe3DO2CtPO0UiuOvyDwtoDSeXrRNmMXfkmVYCITyVT+IPtq2Bw9uuPsDLbFxkxfOmHZbr5m6NSKlodsQ0jTojpqBEuckBSufwfF8YA62InGZJchb0VurwJZJ6NO0Go4FVqVFt3esqylLwT3cBTDLEJtA4fh+6cZRNjxf8vS5cKRhZTbacRIQse+7tUSZReK859eoATQaC7WH280+p5cUssODhtiMStbz9z9mlagT9rjuXJuoccSFhd/2CyQxAvafj101ojWPnpcIyKHfNLDVzSFBUZkeJfDrAXyB+1IopZM1dGCTiJY349qMYpybNAizOU+YKq/VOqhcrRzoThu0CdKxW2W3C1gKdr9t4L0/sjWo9bnLU+rVegc8ROQonRPQ4djw8sQLSyY3eBDlgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAACWsU49TcKO9eEqjjnfPNLVlGD5KF5g+GwzBGDYhjqdO5232p7KeXGZQuJ5vAqE2sB6XhX1dE2qUdSX0K3AR3tXlTb8fXvFxpwNmOAPM7zk044piIcJN1fyWnj0OUv9SsFguwH7JJSX0YlgnGZryLj4m6W0mhyCZSDIHJIryaTOT1tg5/gPH1wiiQb6ZCUP6WawBbgDwuscOagOr6hmpCaQQ5yg92DQ926pgAIVv4IATdV6rS2udv5CYQeRQ5y249fd7SXPOcdisnkA/Rqnw4eo8QTxWQEHpR6v4SGlMiYNLXP4hGih71DZ2fBg0CxX2KGq6nJWHm/WM9nrotwqkBX37Vj+1GQvlywGlgaozj15SHvhF7gLnBzWflKZW8E+KujFPCMJrMmbSfuTWw6d5ZE59Ceal/+IDruNJPcBOuoG1VA6BbuekyFiW8z6AkSZ7TfSnhBrk+QyViI9jM5MNl0aZJvIYaBzw1iaOaUL17uuyoYsVW1agVphT7p0jCYc2tXodNOyrDP7grLkBz2Br+ztzLFznsd2xuHZTBNf0YyvG6MP9sVYcAk0BJ5PddcMuH+IYiisvG0N6RPjFLZK5foAHAv83LtuGPIKB2Tg0ObEfnPh2whBPar1Z/IYK0GTq8yTfxM3T8vw5u+92sy/tHGx3fkcFC7WcXa4oq9/bXm2bAX3AswEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=walk
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -151,27 +151,27 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7cdd68201000 as it is in the protected range from 0x7cdcc8200000 to 0x7cdd68400000
+WARNING: cannnot unmap ptr 0x76c763601000 as it is in the protected range from 0x76c6c3600000 to 0x76c763800000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2781/jwks/b17f38b3-faf1-4b11-aafb-db0a7e7c2920/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2781/jwks/b17f38b3-faf1-4b11-aafb-db0a7e7c2920 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2645/jwks/ffe32201-ff49-4172-ac32-a0216680f51e/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2645/jwks/ffe32201-ff49-4172-ac32-a0216680f51e for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2781.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2645.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
 INFO         | setDisplayActiveConfig: id:0, 1080x2340
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32329 ms
+INFO         | Boot completed in 30755 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Wait for emulator (pid 2781) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+INFO         | Wait for emulator (pid 2645) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
 
 USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
 INFO         | Saving snapshot 'default_boot' took 0 ms
 INFO         | removeAll
-WARNING      | Netsim Wifi dns:///localhost:34805 is gone due to Stream removed (CANCELLED)
+WARNING      | Netsim Wifi dns:///localhost:39599 is gone due to Stream removed (CANCELLED)

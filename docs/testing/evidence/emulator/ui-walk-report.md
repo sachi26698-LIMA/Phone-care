@@ -26,7 +26,7 @@
 | ✅ | System setting hands back to the app | resumed the app after the system setting |
 | ✅ | App continues from where the user left it | focused PhoneCare on dashboard |
 | ✅ | Usage access is granted for this app | granted via adb appops |
-| ✅ | App size is measured once usage access is granted | 4.7 GB free of 5.8 GB reported by StorageStatsManager |
+| ✅ | App size is measured once usage access is granted | 1.1 MB reported by StorageStatsManager |
 | ✅ | Privacy screen reflects the usage-access grant | row reads granted after the system toggle |
 | ✅ | Tab Home → Dashboard |  |
 | ✅ | Tab Diagnose → Diagnostics |  |
