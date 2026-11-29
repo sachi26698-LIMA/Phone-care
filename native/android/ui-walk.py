@@ -583,10 +583,14 @@ def main() -> int:
                 time.sleep(1.2)
                 texts = [t for t, *_ in nodes(dump())]
                 measured = [t for t in texts if "StorageStatsManager" in t]
-                sizes = [t for t in texts if re.search(r"\d+(\.\d+)?\s*(B|KB|MB|GB)$", t)]
-                record("pass" if measured and sizes else "fail",
+                labelled = [t for t in texts if t.strip().lower() == "app + data"]
+                # The volume card also prints "4.7 GB free of 5.8 GB"; a bare size is what the
+                # per-app row shows, so the record cannot quote the wrong card.
+                sizes = [t for t in texts
+                         if re.fullmatch(r"\d+(\.\d+)?\s*(B|KB|MB|GB)", t.strip())]
+                record("pass" if measured and labelled and sizes else "fail",
                        "App size is measured once usage access is granted",
-                       f"{sizes[0]} reported by StorageStatsManager" if measured and sizes
+                       f"{sizes[0]} reported by StorageStatsManager" if measured and labelled and sizes
                        else "no measured size after granting usage access")
                 shot("28c-app-size")
             elif toggled:
