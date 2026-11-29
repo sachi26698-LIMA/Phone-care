@@ -48,6 +48,8 @@ class MainActivity : Activity(), Host {
     private lateinit var root: LinearLayout
     private lateinit var titleView: TextView
     private lateinit var backChip: TextView
+    private lateinit var refreshChip: TextView
+    private lateinit var progress: android.widget.ProgressBar
     private lateinit var statusView: TextView
     private lateinit var scroll: ScrollView
     private lateinit var content: LinearLayout
@@ -90,6 +92,12 @@ class MainActivity : Activity(), Host {
         setContentView(root)
 
         show(Screen.DASHBOARD, resetStack = true)
+        paintBusy()
+        // Nothing is requested without a tap, but if access is already there the dashboard should
+        // open with real numbers instead of "not read".
+        if (permissions.missingPermissions().isEmpty()) {
+            root.post { refreshData() }
+        }
         if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             root.post { dumpTree() }
         }
@@ -162,6 +170,21 @@ class MainActivity : Activity(), Host {
             tag = "back"
         }
         top.addView(backChip)
+        refreshChip = Ui.text(this, "\u21bb Read now", Type.LABEL, Tokens.VIOLET, bold = true).apply {
+            background = Tokens.pill(Tokens.SURFACE_ALT)
+            setPadding(
+                Tokens.dp(this@MainActivity, 12),
+                Tokens.dp(this@MainActivity, 6),
+                Tokens.dp(this@MainActivity, 12),
+                Tokens.dp(this@MainActivity, 6),
+            )
+            minimumHeight = Tokens.dp(this@MainActivity, 40)
+            gravity = Gravity.CENTER
+            isClickable = true
+            contentDescription = "Read measurements again"
+            setOnClickListener { refreshData() }
+        }
+        top.addView(refreshChip)
         top.addView(
             Ui.text(this, "PC", Type.LABEL, Tokens.SURFACE, bold = true).apply {
                 background = Tokens.rounded(Tokens.VIOLET, Tokens.dpF(this@MainActivity, 8f))
@@ -191,6 +214,15 @@ class MainActivity : Activity(), Host {
             visibility = View.GONE
         }
         bar.addView(statusView)
+        progress = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            isIndeterminate = true
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                Tokens.dp(this@MainActivity, 3),
+            )
+            visibility = View.GONE
+        }
+        bar.addView(progress)
         bar.addView(Ui.divider(this))
         return bar
     }
@@ -347,12 +379,19 @@ class MainActivity : Activity(), Host {
         statusView.visibility = if (message.isBlank()) View.GONE else View.VISIBLE
     }
 
+    private fun paintBusy() {
+        progress.visibility = if (running) View.VISIBLE else View.GONE
+        refreshChip.isEnabled = !running
+        refreshChip.alpha = if (running) 0.5f else 1f
+    }
+
     override fun background(label: String, task: () -> Unit) {
         if (running) {
             status("A measurement is already running.")
             return
         }
         running = true
+        paintBusy()
         status("$label: working…")
         worker.execute {
             try {
@@ -362,6 +401,7 @@ class MainActivity : Activity(), Host {
             } finally {
                 runOnUiThread {
                     running = false
+                    paintBusy()
                     if (statusView.text.toString().endsWith("working…")) status("$label complete.")
                     refresh()
                 }
@@ -411,6 +451,46 @@ class MainActivity : Activity(), Host {
         requestPermissions(PermissionManager.CELLULAR_PERMISSIONS, PermissionManager.REQUEST_LOCATION)
     }
 
+    override fun requestAllPermissions() {
+        val missing = permissions.missingPermissions()
+        if (missing.isEmpty()) {
+            status("Every feature permission is already granted.")
+            refreshData()
+            return
+        }
+        missing.forEach { permissions.markRequested(it) }
+        requestPermissions(missing.toTypedArray(), PermissionManager.REQUEST_ALL)
+    }
+
+    override fun locationServicesEnabled(): Boolean = permissions.locationServicesEnabled()
+
+    override fun openLocationSettings() {
+        permissions.openLocationSettings()
+    }
+
+    override fun hasUsageAccess(): Boolean = permissions.usageAccessGranted()
+
+    override fun openUsageAccessSettings() {
+        permissions.openUsageAccessSettings()
+    }
+
+    override fun appDataBytes(): Long? = permissions.appStorageBytes()
+
+    /**
+     * Re-reads everything this device allows right now. Wi-Fi needs no dialog, so it is always
+     * attempted; cellular is skipped when its permissions are missing instead of producing a
+     * half-empty card.
+     */
+    override fun refreshData() {
+        val cellularAllowed = hasCellularPermissions()
+        background("Read") {
+            state.wifi = runCatching { state.wifiCollector.collect() }.getOrNull()
+            if (cellularAllowed) {
+                state.cellular = runCatching { state.cellularCollector.collect() }.getOrNull()
+            }
+        }
+    }
+
     override fun openAppSettings() {
         permissions.openAppSettings()
     }
@@ -433,21 +513,24 @@ class MainActivity : Activity(), Host {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissionNames, grantResults)
-        if (requestCode != PermissionManager.REQUEST_LOCATION) return
+        if (requestCode != PermissionManager.REQUEST_LOCATION && requestCode != PermissionManager.REQUEST_ALL) return
         permissionNames.forEachIndexed { index, permission ->
             permissions.onResult(
                 permission,
                 grantResults.getOrNull(index) == android.content.pm.PackageManager.PERMISSION_GRANTED,
             )
         }
+        val allGranted = permissions.missingPermissions().isEmpty()
         status(
-            if (hasCellularPermissions()) {
-                "Access granted. Cellular readings are available."
-            } else {
-                "Access denied. Cellular stays empty with a reason; everything else still works."
+            when {
+                allGranted && !locationServicesEnabled() ->
+                    "Access granted. Turn on device location so cell identity and the Wi-Fi name can be read."
+                allGranted -> "Access granted — reading your device now."
+                hasCellularPermissions() -> "Cellular access granted; one permission was declined."
+                else -> "Access denied. Those readings stay empty with the reason shown."
             },
         )
-        refresh()
+        if (allGranted) refreshData() else refresh()
     }
 
     override fun onDestroy() {

@@ -47,6 +47,9 @@ class AppState(private val context: Context) {
     var runsCompleted: Int = 0
     var selectedGuideSlug: String? = null
 
+    /** Guards the Wi-Fi screen's read-on-open so a failed read is not retried on every repaint. */
+    var wifiAutoReadTried: Boolean = false
+
     /** RSRP from either LTE or NR, so 5G-only cells still feed the guidance rules. */
     val rsrpDbm: Double?
         get() = cellular?.rsrpDbm

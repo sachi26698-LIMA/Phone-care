@@ -112,6 +112,30 @@ fun storageScreen(host: Host): View {
             addView(Ui.emptyState(context, "No volumes reported", "StatFs returned nothing on this device."))
         }
         addView(Ui.card(context) { addView(Pages.notes(context, storage.notes)) })
+
+        // Per-app size is behind Android's "usage access" special permission: no dialog can grant
+        // it, only the settings screen, so the card explains that instead of showing a zero.
+        val appBytes = host.appDataBytes()
+        addView(
+            Ui.cardWithHeader(context, "App data", "Installed size and cache") {
+                if (appBytes != null) {
+                    addView(Pages.statPair(
+                        context,
+                        Triple("App + data", DeviceData.bytes(appBytes), "StorageStatsManager"),
+                        Triple("Access", "granted", "usage access"),
+                    ))
+                } else {
+                    addView(
+                        Ui.body(
+                            context,
+                            "Android keeps per-app storage behind “usage access”, which only the settings screen can " +
+                                "grant. Without it PhoneCare shows volume free space and says nothing about your app data.",
+                        ),
+                    )
+                    addView(Ui.secondaryButton(context, "Open usage access") { host.openUsageAccessSettings() })
+                }
+            },
+        )
     }
 }
 

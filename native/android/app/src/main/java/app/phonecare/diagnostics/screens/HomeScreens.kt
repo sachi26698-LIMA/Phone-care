@@ -62,6 +62,69 @@ fun dashboardScreen(host: Host): View {
             },
         )
 
+        // Permission state first: on a fresh install this is the one thing standing between the
+        // user and every reading the phone can actually take.
+        val missing = host.permissions.missingPermissions()
+        val locationOff = missing.isEmpty() && !host.locationServicesEnabled()
+        if (missing.isNotEmpty() || locationOff) {
+            addView(
+                Ui.card(context) {
+                    addView(Ui.text(context, "Unlock your phone's own readings", Type.SECTION, Tokens.TEXT, bold = true))
+                    addView(
+                        Ui.body(
+                            context,
+                            if (missing.isNotEmpty()) {
+                                "Android hides cell signal, carrier and the Wi-Fi name behind two dialogs. " +
+                                    "Grant access and these cards fill with measured values — nothing else changes."
+                            } else {
+                                "Access is granted, but device location is switched off. Android hides cell identity " +
+                                    "and the Wi-Fi name until it is on. PhoneCare never requests a location fix."
+                            },
+                        ).apply { setPadding(0, Tokens.dp(context, 4), 0, Tokens.dp(context, Tokens.SPACE_S)) },
+                    )
+                    if (missing.isNotEmpty()) {
+                        addView(
+                            Ui.primaryButton(context, "Enable ${missing.size} permission${if (missing.size == 1) "" else "s"}") {
+                                host.requestAllPermissions()
+                            },
+                        )
+                    } else {
+                        addView(Ui.primaryButton(context, "Open location settings") { host.openLocationSettings() })
+                    }
+                    listOf(
+                        "Cellular" to "RSRP, SINR, band, carrier, SIM slots",
+                        "Wi-Fi" to "network name, rate, channel width",
+                    ).forEach { (feature, unlocks) ->
+                        val row = Layout.row(context)
+                        row.addView(Ui.text(context, feature, Type.LABEL, Tokens.TEXT, bold = true).apply {
+                            layoutParams = Layout.weight(1f)
+                        })
+                        row.addView(Ui.text(context, unlocks, Type.SMALL, Tokens.TEXT_MUTED))
+                        addView(row)
+                    }
+                },
+            )
+        } else {
+            addView(
+                Ui.card(context) {
+                    val row = Layout.row(context)
+                    row.addView(
+                        Ui.text(context, "All features active", Type.SECTION, Tokens.TEXT, bold = true).apply {
+                            layoutParams = Layout.weight(1f)
+                        },
+                    )
+                    row.addView(Ui.statusBadge(context, "granted", Tokens.GOOD))
+                    addView(row)
+                    addView(
+                        Ui.body(
+                            context,
+                            "Every reading this phone allows is unlocked. Use “Read now” in the header any time.",
+                        ),
+                    )
+                },
+            )
+        }
+
         addView(Ui.sectionLabel(context, "At a glance"))
         addView(
             Ui.card(context) {
@@ -69,7 +132,11 @@ fun dashboardScreen(host: Host): View {
                     Pages.statPair(
                         context,
                         Triple("Battery", battery.levelPct?.let { "$it%" } ?: "—", battery.status),
-                        Triple("Storage free", freeSpace(storage), storage.entries.firstOrNull()?.label),
+                        Triple(
+                            "Storage free",
+                            freeSpace(storage),
+                            host.appDataBytes()?.let { "app uses ${DeviceData.bytes(it)}" } ?: storage.entries.firstOrNull()?.label,
+                        ),
                     ),
                 )
                 addView(Ui.spacer(context, Tokens.SPACE_M))

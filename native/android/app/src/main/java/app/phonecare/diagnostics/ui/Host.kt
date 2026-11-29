@@ -49,6 +49,22 @@ interface Host {
 
     fun hasCellularPermissions(): Boolean
     fun requestCellularPermissions()
+
+    /** Asks for every feature permission in one system dialog batch. */
+    fun requestAllPermissions()
+
+    /** True when the OS-level location switch is on; permissions alone are not enough. */
+    fun locationServicesEnabled(): Boolean
+    fun openLocationSettings()
+
+    fun hasUsageAccess(): Boolean
+    fun openUsageAccessSettings()
+
+    /** Size of this app's own data, or null without usage access. Never estimated. */
+    fun appDataBytes(): Long?
+
+    /** Re-reads whatever the current screen can read, then repaints. */
+    fun refreshData()
     fun openAppSettings()
     fun openNetworkSettings()
     fun openWifiCallingSettings()

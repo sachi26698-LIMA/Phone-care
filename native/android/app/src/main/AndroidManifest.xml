@@ -5,7 +5,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- Required by Android for cell identity and SSID reads. No location fix is requested. -->
+    <!-- Required by Android for cell identity and SSID reads. No location fix is requested.
+         Android 12+ will not grant the fine location request unless coarse is declared too. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- Declared for API 33+ only; the app does not scan networks. -->

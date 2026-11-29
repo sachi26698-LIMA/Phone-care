@@ -32,8 +32,22 @@ fun cellularScreen(host: Host): View {
             addView(
                 // One primary action per screen: asking for access is a prerequisite, reading is
                 // the thing the user came to do.
-                Ui.secondaryButton(context, "Grant access") { host.requestCellularPermissions() },
+                Ui.secondaryButton(context, "Grant access") { host.requestAllPermissions() },
             )
+        }
+
+        // Granted but switched off at device level is the commonest "it still says not read" case,
+        // and re-granting never fixes it — only the settings switch does.
+        if (host.hasCellularPermissions() && !host.locationServicesEnabled()) {
+            addView(
+                Ui.banner(
+                    context,
+                    "Device location is off. Android hides cell identity and signal until it is on; PhoneCare " +
+                        "still never requests a location fix.",
+                    Tokens.WARN,
+                ),
+            )
+            addView(Ui.secondaryButton(context, "Open location settings") { host.openLocationSettings() })
         }
         addView(
             Ui.primaryButton(context, if (host.isRunning()) "Reading…" else "Read cellular now") {
@@ -91,7 +105,34 @@ fun wifiScreen(host: Host): View {
     val state = host.state
     val wifi = state.wifi
 
+    // Reading the connected link needs no dialog, so the screen opens with real values instead of
+    // asking the user to press a button first.
+    if (wifi == null && !host.isRunning() && !state.wifiAutoReadTried) {
+        state.wifiAutoReadTried = true
+        host.background("Wi-Fi") { state.wifi = runCatching { state.wifiCollector.collect() }.getOrNull() }
+    }
+
     return Pages.page(host, "Wi-Fi", "Connected link only — this app never scans for networks.") {
+        if (wifi != null && wifi.ssid == null && !host.locationServicesEnabled()) {
+            addView(
+                Ui.banner(
+                    context,
+                    "The link is measured, but Android withholds the network name while device location is off.",
+                    Tokens.WARN,
+                ),
+            )
+            addView(Ui.secondaryButton(context, "Open location settings") { host.openLocationSettings() })
+        }
+        if (!host.permissions.isEnabled(app.phonecare.diagnostics.permissions.PermissionManager.Feature.WIFI_IDENTITY)) {
+            addView(
+                Ui.banner(
+                    context,
+                    "Without location access Android hides the network name. Signal strength and link speed are " +
+                        "usually still readable.",
+                    Tokens.WARN,
+                ),
+            )
+        }
         addView(
             Ui.primaryButton(context, if (host.isRunning()) "Reading…" else "Read Wi-Fi now") {
                 if (host.isRunning()) {
@@ -108,7 +149,16 @@ fun wifiScreen(host: Host): View {
         }
 
         addView(
-            Ui.cardWithHeader(context, if (wifi.connected) "Connected" else "Not on Wi-Fi", wifi.ssid ?: "SSID hidden without location") {
+            Ui.cardWithHeader(
+                context,
+                if (wifi.connected) "Connected" else "Not on Wi-Fi",
+                // Never show a bare "hidden": name the blocker so the user can clear it.
+                when {
+                    wifi.ssid != null -> wifi.ssid.orEmpty()
+                    !host.locationServicesEnabled() -> "name hidden — device location is off"
+                    else -> "name hidden by Android's location rule"
+                },
+            ) {
                 addView(
                     Pages.statPair(
                         context,

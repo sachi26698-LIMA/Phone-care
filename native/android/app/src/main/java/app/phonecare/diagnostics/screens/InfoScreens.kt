@@ -425,14 +425,64 @@ fun settingsScreen(host: Host): View {
 
 fun privacyScreen(host: Host): View {
     val context = host.context
-    val permissions = listOf(
-        Manifest.permission.ACCESS_FINE_LOCATION to "Cell identity & signal, Wi-Fi SSID",
-        Manifest.permission.READ_PHONE_STATE to "Carrier, SIM slots, network type",
-        Manifest.permission.ACCESS_NETWORK_STATE to "Gateway, DNS, transitions",
-        Manifest.permission.ACCESS_WIFI_STATE to "RSSI, link speed, band",
-    )
+    val permissions = buildList {
+        add(Manifest.permission.ACCESS_FINE_LOCATION to "Cell identity & signal, Wi-Fi network name")
+        add(Manifest.permission.READ_PHONE_STATE to "Carrier, SIM slots, network type")
+        add(Manifest.permission.ACCESS_NETWORK_STATE to "Gateway, DNS, transitions")
+        add(Manifest.permission.ACCESS_WIFI_STATE to "RSSI, link speed, band")
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            add(Manifest.permission.NEARBY_WIFI_DEVICES to "Wi-Fi details on Android 13+ (no scanning)")
+        }
+    }
 
     return Pages.page(host, "Privacy & permissions", "What this app reads, and what it never reads.") {
+        val missing = host.permissions.missingPermissions()
+        addView(Ui.sectionLabel(context, "Status"))
+        addView(
+            Ui.card(context) {
+                addView(
+                    Pages.statPair(
+                        context,
+                        Triple(
+                            "Feature access",
+                            if (missing.isEmpty()) "granted" else "${missing.size} missing",
+                            if (missing.isEmpty()) "all readings unlocked" else "tap to grant",
+                        ),
+                        Triple(
+                            "Device location",
+                            if (host.locationServicesEnabled()) "on" else "off",
+                            "required for cell identity & SSID",
+                        ),
+                    ),
+                )
+                addView(Ui.spacer(context, Tokens.SPACE_S))
+                addView(
+                    Pages.statPair(
+                        context,
+                        Triple(
+                            "Usage access",
+                            if (host.hasUsageAccess()) "granted" else "not granted",
+                            "per-app storage size",
+                        ),
+                        Triple(
+                            "Location fix",
+                            "never requested",
+                            "no coordinates are read or stored",
+                        ),
+                    ),
+                )
+                if (missing.isNotEmpty()) {
+                    addView(Ui.primaryButton(context, "Grant the missing access") { host.requestAllPermissions() })
+                }
+                if (!host.locationServicesEnabled()) {
+                    addView(Ui.secondaryButton(context, "Open location settings") { host.openLocationSettings() })
+                }
+                if (!host.hasUsageAccess()) {
+                    addView(Ui.secondaryButton(context, "Open usage access") { host.openUsageAccessSettings() })
+                }
+            },
+        )
+
         addView(Ui.sectionLabel(context, "Permissions"))
         permissions.forEach { (permission, purpose) ->
             val state = host.permissions.state(permission)

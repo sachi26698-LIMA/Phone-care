@@ -337,6 +337,73 @@ def main() -> int:
     time.sleep(1.5)
     shot("01-dashboard")
 
+    def grant_prompts(limit: int = 3) -> int:
+        """Tap through consecutive system permission prompts; returns how many were granted."""
+        granted = 0
+        for step in range(limit):
+            time.sleep(2.2)
+            texts = [t for t, *_ in nodes(dump())]
+            prompt = next((t for t in texts
+                           if re.search(r"while using the app|\ballow\b|don.t allow", t, re.I)), None)
+            if not prompt:
+                break
+            if granted == 0:
+                record("pass", "Permission request shows the system prompt", prompt[:80])
+                shot("25-permission-dialog")
+            # Android 12+ defaults the location dialog to "Approximate". Choosing Precise is what
+            # actually grants ACCESS_FINE_LOCATION; skipping it left the app convinced it was denied.
+            precise = find("Precise") or find("precise")
+            if precise:
+                adb("shell", "input", "tap", str(precise[0]), str(precise[1]))
+                time.sleep(0.6)
+            spot = find("While using the app") or find("Allow")
+            if not spot:
+                break
+            adb("shell", "input", "tap", str(spot[0]), str(spot[1]))
+            granted += 1
+        if granted:
+            record("pass", "Permissions granted from the prompts",
+                   f"{granted} system prompt(s) accepted")
+        return granted
+
+    # --- activation: one tap asks for everything, then the dashboard shows real numbers ----
+    def activation_button() -> str | None:
+        for attempt in range(3):
+            found = [t for t, *_ in nodes(dump()) if re.search(r"Enable \d+ permission", t)]
+            if found:
+                return found[0]
+            w_px, h_px = screen_size()
+            adb("shell", "input", "swipe", str(w_px // 2), str(int(h_px * 0.68)),
+                str(w_px // 2), str(int(h_px * 0.38)), "300")
+            time.sleep(0.9)
+        return None
+
+    hit = activation_button()
+    activation = [hit] if hit else []
+    if activation:
+        record("pass", "Dashboard offers one activation card", activation[0][:70])
+        shot("01b-activation")
+        if tap(activation[0]):
+            granted = grant_prompts(limit=4)
+            time.sleep(2.5)
+            texts = [t for t, *_ in nodes(dump())]
+            active = any("all features active" in t.lower() for t in texts)
+            still_offered = any(re.search(r"Enable \d+ permission", t) for t in texts)
+            record("pass" if active and not still_offered else "fail",
+                   "Granting access turns the card into a live state",
+                   f"{granted} prompt(s) accepted; card now says 'All features active'"
+                   if active and not still_offered
+                   else f"{granted} prompt(s); active={active} still_offered={still_offered}")
+            numbers = [t for t in texts if re.search(r"-?\d+(\.\d+)?\s*dBm", t)]
+            record("pass" if numbers else "soft",
+                   "Dashboard shows a measured signal after the read",
+                   numbers[0][:60] if numbers else "no dBm value on this emulator image")
+            shot("01c-activated")
+        else:
+            record("fail", "Activation button is tappable", activation[0])
+    else:
+        record("soft", "Dashboard offers one activation card", "access already held on this install")
+
     # --- five tabs -------------------------------------------------------------------
     for label, title in TABS:
         ok = tap(label, bottom_most=True)
@@ -380,29 +447,6 @@ def main() -> int:
                    "" if returned else "hub title missing after back")
 
     # --- permission flow and a real cellular read ------------------------------------
-    def grant_prompts(limit: int = 3) -> int:
-        """Tap through consecutive system permission prompts; returns how many were granted."""
-        granted = 0
-        for step in range(limit):
-            time.sleep(2.2)
-            texts = [t for t, *_ in nodes(dump())]
-            prompt = next((t for t in texts
-                           if re.search(r"while using the app|\ballow\b|don.t allow", t, re.I)), None)
-            if not prompt:
-                break
-            if granted == 0:
-                record("pass", "Permission request shows the system prompt", prompt[:80])
-                shot("25-permission-dialog")
-            spot = find("While using the app") or find("Allow")
-            if not spot:
-                break
-            adb("shell", "input", "tap", str(spot[0]), str(spot[1]))
-            granted += 1
-        if granted:
-            record("pass", "Permissions granted from the prompts",
-                   f"{granted} system prompt(s) accepted")
-        return granted
-
     tap("Network", bottom_most=True)
     wait_for_header("Network", 12)
     if tap("Cellular diagnostics", scroll=5, above_nav=True):
@@ -429,6 +473,50 @@ def main() -> int:
         wait_for_header("Network", 10)
     else:
         record("fail", "Cellular diagnostics opens for the permission test", "row not reachable")
+
+    # --- Wi-Fi reads itself on open ------------------------------------------------------
+    tap("Network", bottom_most=True)
+    wait_for_header("Network", 12)
+    if tap("Wi-Fi diagnostics", scroll=5, above_nav=True):
+        shown = wait_for_header("Wi-Fi", 12)
+        time.sleep(6.5)  # the collector runs as the screen opens
+        texts = [t for t, *_ in nodes(dump())]
+        values = [t for t in texts if re.search(r"-?\d+(\.\d+)?\s*dBm|Mbps|GHz|MHz", t)]
+        not_read = [t for t in texts if "not read yet" in t.lower()]
+        record("pass" if shown and values and not not_read else "fail",
+               "Wi-Fi fills itself in without a tap",
+               f"first reading {values[0][:60]!r}" if values else "no numeric reading after 6.5s")
+        shot("27-wifi-auto")
+        back()
+        wait_for_header("Network", 10)
+    else:
+        record("fail", "Wi-Fi diagnostics opens for the auto-read test", "row not reachable")
+
+    # --- storage: the one permission only Settings can grant ----------------------------
+    tap("Diagnose", bottom_most=True)
+    wait_for("Diagnose", 12)
+    if tap("Storage", scroll=4, above_nav=True):
+        wait_for_header("Storage", 12)
+        texts = [t for t, *_ in nodes(dump())]
+        card = any(t.strip().lower() == "app data" for t in texts)
+        granted_bytes = [t for t in texts if "StorageStatsManager" in t]
+        offered = [t for t in texts if "open usage access" in t.lower()]
+        record("pass" if card and (granted_bytes or offered) else "fail",
+               "App data names its real source or the exact setting",
+               "measured size shown" if granted_bytes else "settings route offered, not guessed")
+        if offered and tap(offered[0]):
+            time.sleep(2.0)
+            opening = [t for t, *_ in nodes(dump()) if re.search(r"usage access", t, re.I)]
+            record("pass" if opening else "soft",
+                   "Usage access button reaches the system setting",
+                   opening[0][:70] if opening else "system screen title not matched")
+            shot("28-usage-access")
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+            time.sleep(1.5)
+        back()
+        wait_for_header("Diagnose", 10)
+    else:
+        record("fail", "Storage opens for the app-data test", "row not reachable")
 
     # --- guide detail ----------------------------------------------------------------
     tap("More", bottom_most=True)
