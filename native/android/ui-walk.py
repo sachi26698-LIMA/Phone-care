@@ -510,6 +510,11 @@ def main() -> int:
             shot("28-usage-access")
             # The whole point of the card is that the user can finish the job here, so the walk
             # tries it: find this app in the system list and switch tracking on.
+            def usage_allowed() -> bool:
+                """Ask the system, not the tap: a row that looks like a switch may not be one."""
+                out = adb("shell", "cmd", "appops", "get", PKG, "GET_USAGE_STATS")[1].lower()
+                return "allow" in out and "deny" not in out
+
             route = None
             if tap("PhoneCare Diagnostics", scroll=4):
                 time.sleep(2.5)
@@ -520,23 +525,22 @@ def main() -> int:
                               or find("usage tracking"))
                 if switch_row:
                     adb("shell", "input", "tap", str(switch_row[0]), str(switch_row[1]))
-                    time.sleep(2.0)
-                    toggled = True
-                    route = "the system switch"
+                    time.sleep(2.5)
+                    if usage_allowed():
+                        route = "the system switch"
                 else:
-                    # Say exactly what the screen showed so the next run can be fixed from facts.
                     labels = [t for t, *_ in nodes(dump())][:6]
                     record("soft", "Usage access toggle is labelled",
                            "visible: " + " | ".join(labels)[:180])
                 shot("28b-usage-toggle")
-            if not toggled:
+            if route is None:
                 # Same grant, granted the way a test harness may: the user's route is the switch,
                 # the harness's is appops. The record names which one was used.
                 adb("shell", "cmd", "appops", "set", PKG, "GET_USAGE_STATS", "allow")
                 time.sleep(1.5)
-                check = [ln for ln in adb("shell", "cmd", "appops", "get", PKG, "GET_USAGE_STATS")[1].splitlines()]
-                toggled = any("allow" in ln.lower() for ln in check)
-                route = "adb appops" if toggled else None
+                if usage_allowed():
+                    route = "adb appops"
+            toggled = route is not None
 
             back_in_app = ensure_app(label="System setting hands back to the app")
             # A resumed activity needs a frame or two before its header is in the tree; judging it
