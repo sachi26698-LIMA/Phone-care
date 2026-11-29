@@ -17,6 +17,7 @@ physical handset was available; nothing here is a claim about real hardware.
 | Run | [46243144944](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/46243144944) — **success** |
 | Walk log | `docs/testing/evidence/emulator/walk.log` |
 | Screenshots | `docs/testing/evidence/emulator/*.png` (40 this run) |
+| Failure dumps | written only when a run fails; this run had none, so none are present |
 | APK under test | `app-debug.apk`, **1,067,730 bytes**, sha256 `192642fcf8747a9e845cdac1ff36cc5f928ea162dae4940609b8cca6edfde838` |
 | Engine checks | 30/30 (`verify-engine.sh`) |
 | Contract tests | 67/67 (`npm run test:contract`) |
