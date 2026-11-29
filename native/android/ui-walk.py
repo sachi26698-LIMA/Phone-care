@@ -541,7 +541,10 @@ def main() -> int:
             if tap("PhoneCare Diagnostics", scroll=4):
                 time.sleep(2.5)
                 (EVIDENCE / "usage-detail.xml").write_text(dump())
-                switch_row = find("Allow usage tracking") or find("usage tracking") or find("tracking")
+                # This image labels the row "Permit usage access"; older ones say "Allow usage
+                # tracking". Match what is actually on screen, not what the docs remember.
+                switch_row = (find("Permit usage access") or find("Allow usage tracking")
+                              or find("usage tracking"))
                 if switch_row:
                     adb("shell", "input", "tap", str(switch_row[0]), str(switch_row[1]))
                     time.sleep(2.0)
@@ -584,47 +587,54 @@ def main() -> int:
                    "Usage access is granted for this app",
                    f"granted via {route}" if toggled else "neither the switch nor appops worked")
 
-            if toggled:
-                if where == "dashboard":
+            # This assertion is mandatory: it either passes or fails, it never quietly disappears
+            # the way it did when the storage screen was not reachable after the grant.
+            on_storage = header_is("Storage")
+            if toggled and not on_storage:
+                if not header_is("Diagnose"):
                     tap("Diagnose", bottom_most=True)
                     wait_for("Diagnose", 12)
-                if where == "storage" or header_is("Diagnose"):
-                    if where == "storage":
-                        tap("Read now")  # the header control must re-read the screen
-                        time.sleep(2.5)
-                    if header_is("Storage") or tap("Storage", scroll=4, above_nav=True):
-                        wait_for_header("Storage", 12)
-                        w_px, h_px = screen_size()
-                        adb("shell", "input", "swipe", str(w_px // 2), str(int(h_px * 0.75)),
-                            str(w_px // 2), str(int(h_px * 0.35)), "300")
-                        time.sleep(1.2)
-                        texts = [t for t, *_ in nodes(dump())]
-                        measured = [t for t in texts if "StorageStatsManager" in t]
-                        sizes = [t for t in texts if re.search(r"\d+(\.\d+)?\s*(B|KB|MB|GB)$", t)]
-                        record("pass" if measured and sizes else "fail",
-                               "App size is measured once usage access is granted",
-                               f"{sizes[0]} reported by StorageStatsManager" if measured and sizes
-                               else "no measured size after granting usage access")
-                        shot("28c-app-size")
-                if header_is("Storage"):
-                    back()
+                on_storage = tap("Storage", scroll=4, above_nav=True)
+                wait_for_header("Storage", 12)
+            if toggled and on_storage:
+                if where == "storage":
+                    tap("Read now")  # the header control must re-read the screen
+                    time.sleep(2.5)
+                w_px, h_px = screen_size()
+                adb("shell", "input", "swipe", str(w_px // 2), str(int(h_px * 0.75)),
+                    str(w_px // 2), str(int(h_px * 0.35)), "300")
+                time.sleep(1.2)
+                texts = [t for t, *_ in nodes(dump())]
+                measured = [t for t in texts if "StorageStatsManager" in t]
+                sizes = [t for t in texts if re.search(r"\d+(\.\d+)?\s*(B|KB|MB|GB)$", t)]
+                record("pass" if measured and sizes else "fail",
+                       "App size is measured once usage access is granted",
+                       f"{sizes[0]} reported by StorageStatsManager" if measured and sizes
+                       else "no measured size after granting usage access")
+                shot("28c-app-size")
+            elif toggled:
+                record("fail", "App size is measured once usage access is granted",
+                       "Storage screen was not reachable after the grant")
 
-                # The privacy screen is the app's own claim about what it can read; after a real
-                # grant it must say so instead of repeating the old state.
-                tap("More", bottom_most=True)
-                wait_for("More", 12)
-                if tap("Privacy & permissions", scroll=4, above_nav=True):
-                    wait_for_header("Privacy & permissions", 12)
-                    texts = [t for t, *_ in nodes(dump())]
-                    usage_row = any("usage access" in t.lower() for t in texts)
-                    granted_now = any(t.strip().lower() == "granted" for t in texts)
-                    record("pass" if usage_row and granted_now else "fail",
-                           "Privacy screen reflects the usage-access grant",
-                           "row reads granted after the system toggle" if usage_row and granted_now
-                           else f"usage_row={usage_row} granted={granted_now}")
-                    shot("28d-privacy-after-grant")
-                    back()
-                    wait_for_header("More", 12)
+            if header_is("Storage"):
+                back()
+
+            # The privacy screen is the app's own claim about what it can read; after a real
+            # grant it must say so instead of repeating the old state.
+            tap("More", bottom_most=True)
+            wait_for("More", 12)
+            if tap("Privacy & permissions", scroll=4, above_nav=True):
+                wait_for_header("Privacy & permissions", 12)
+                texts = [t for t, *_ in nodes(dump())]
+                usage_row = any("usage access" in t.lower() for t in texts)
+                granted_now = any(t.strip().lower() == "granted" for t in texts)
+                record("pass" if usage_row and granted_now else "fail",
+                       "Privacy screen reflects the usage-access grant",
+                       "row reads granted after the system toggle" if usage_row and granted_now
+                       else f"usage_row={usage_row} granted={granted_now}")
+                shot("28d-privacy-after-grant")
+                back()
+                wait_for_header("More", 12)
         else:
             back()
         if not header_is("More"):
