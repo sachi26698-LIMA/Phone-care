@@ -508,17 +508,53 @@ def main() -> int:
         record("pass" if card and (granted_bytes or offered) else "fail",
                "App data names its real source or the exact setting",
                "measured size shown" if granted_bytes else "settings route offered, not guessed")
+        toggled = False
         if offered and tap("Open usage access", scroll=2):
-            time.sleep(2.0)
+            time.sleep(2.5)
             opening = [t for t, *_ in nodes(dump()) if re.search(r"usage access", t, re.I)]
             record("pass" if opening else "soft",
                    "Usage access button reaches the system setting",
                    opening[0][:70] if opening else "system screen title not matched")
             shot("28-usage-access")
+            # The whole point of the card is that the user can finish the job here, so the walk
+            # tries it: find this app in the system list and switch tracking on.
+            if tap("PhoneCare Diagnostics", scroll=4):
+                time.sleep(2.0)
+                switch = find("Allow usage tracking") or find("usage tracking")
+                if switch:
+                    adb("shell", "input", "tap", str(switch[0]), str(switch[1]))
+                    time.sleep(2.0)
+                    toggled = True
+                shot("28b-usage-toggle")
+                adb("shell", "input", "keyevent", "KEYCODE_BACK")
+                time.sleep(1.5)
             adb("shell", "input", "keyevent", "KEYCODE_BACK")
             time.sleep(1.5)
+            record("pass" if toggled else "soft",
+                   "Usage access can be switched on for this app",
+                   "toggle flipped in the system list" if toggled
+                   else "app row or toggle not reachable on this image")
         back()
         wait_for_header("Diagnose", 10)
+
+        if toggled:
+            # Re-open the screen: the card must now show a measured size, not the same offer.
+            if tap("Storage", scroll=4, above_nav=True):
+                wait_for_header("Storage", 12)
+                w_px, h_px = screen_size()
+                adb("shell", "input", "swipe", str(w_px // 2), str(int(h_px * 0.75)),
+                    str(w_px // 2), str(int(h_px * 0.35)), "300")
+                time.sleep(1.2)
+                texts = [t for t, *_ in nodes(dump())]
+                measured = [t for t in texts if "StorageStatsManager" in t]
+                sizes = [t for t in texts if re.search(r"\d+(\.\d+)?\s*(B|KB|MB|GB)$", t)]
+                record("pass" if measured and sizes else "fail",
+                       "App size is measured once usage access is granted",
+                       f"{sizes[0]} from StorageStatsManager" if measured and sizes
+                       else "no measured size after granting usage access")
+                shot("28c-app-size")
+                back()
+                wait_for_header("Diagnose", 10)
     else:
         record("fail", "Storage opens for the app-data test", "row not reachable")
 
