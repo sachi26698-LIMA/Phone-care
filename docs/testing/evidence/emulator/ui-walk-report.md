@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **65** · pass 60 · fail 1 · notes 4 · skipped 0
-- Screenshots: **35** in this folder
+- Steps: **67** · pass 64 · fail 0 · notes 3 · skipped 0
+- Screenshots: **37** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -10,7 +10,7 @@
 | Result | Step | Detail |
 | --- | --- | --- |
 | ✅ | Emulator finished booting | 1 |
-| ✅ | Install APK | 1067494 bytes, runtime permissions granted |
+| ✅ | Install APK | 1067698 bytes, runtime permissions granted |
 | ✅ | Launch MainActivity | Complete |
 | ✅ | Dashboard renders | app bar title and content present |
 | ✅ | Dashboard offers one activation card | Enable 4 permissions |
@@ -62,11 +62,13 @@
 | ℹ️ | Permission request shows the system prompt | permissions already held |
 | ✅ | Cellular read returns values or a stated reason | measured |
 | ✅ | Wi-Fi fills itself in without a tap | first reading '2.4 GHz' |
-| ❌ | App data names its real source or the exact setting | settings route offered, not guessed |
+| ✅ | App data names its real source or the exact setting | settings route offered, not guessed |
+| ✅ | Usage access button reaches the system setting | Usage access |
 | ✅ | Guide detail opens | battery-health-decline |
 | ✅ | Guide back returns to the list |  |
 | ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
-| ℹ️ | Permission dialog shown | no request was needed on this emulator image |
+| ✅ | Permission dialog shown | Every reading this phone allows is unlocked. Use “Read now” in the header any ti |
+| ✅ | Permission granted from the dialog | tapped the system prompt |
 | ✅ | Full check reports progress or results | on-screen measurement text present |
 | ✅ | Export opens the system share sheet | No recommended people to share with |
 | ✅ | Settings save round-trips | confirmation shown |
@@ -106,8 +108,10 @@
 - `20-privacy-permissions.png`
 - `26-cellular-read.png`
 - `27-wifi-auto.png`
+- `28-usage-access.png`
 - `24-guide-detail.png`
 - `23-guides-search.png`
+- `25-permission-dialog.png`
 - `26-full-check.png`
 - `27-export-sheet.png`
 - `28-system-dark-mode.png`

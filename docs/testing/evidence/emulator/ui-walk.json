@@ -8,7 +8,7 @@
     {
       "status": "pass",
       "name": "Install APK",
-      "detail": "1067494 bytes, runtime permissions granted"
+      "detail": "1067698 bytes, runtime permissions granted"
     },
     {
       "status": "pass",
@@ -266,9 +266,14 @@
       "detail": "first reading '2.4 GHz'"
     },
     {
-      "status": "fail",
+      "status": "pass",
       "name": "App data names its real source or the exact setting",
       "detail": "settings route offered, not guessed"
+    },
+    {
+      "status": "pass",
+      "name": "Usage access button reaches the system setting",
+      "detail": "Usage access"
     },
     {
       "status": "pass",
@@ -286,9 +291,14 @@
       "detail": "field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti'"
     },
     {
-      "status": "soft",
+      "status": "pass",
       "name": "Permission dialog shown",
-      "detail": "no request was needed on this emulator image"
+      "detail": "Every reading this phone allows is unlocked. Use \u201cRead now\u201d in the header any ti"
+    },
+    {
+      "status": "pass",
+      "name": "Permission granted from the dialog",
+      "detail": "tapped the system prompt"
     },
     {
       "status": "pass",
@@ -356,8 +366,10 @@
     "20-privacy-permissions.png",
     "26-cellular-read.png",
     "27-wifi-auto.png",
+    "28-usage-access.png",
     "24-guide-detail.png",
     "23-guides-search.png",
+    "25-permission-dialog.png",
     "26-full-check.png",
     "27-export-sheet.png",
     "28-system-dark-mode.png",
@@ -365,6 +377,6 @@
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{a0eaa8e u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{3559db0 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }
