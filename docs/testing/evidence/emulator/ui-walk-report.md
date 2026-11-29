@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **59** · pass 57 · fail 0 · notes 2 · skipped 0
-- Screenshots: **32** in this folder
+- Steps: **65** · pass 60 · fail 1 · notes 4 · skipped 0
+- Screenshots: **35** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -10,9 +10,14 @@
 | Result | Step | Detail |
 | --- | --- | --- |
 | ✅ | Emulator finished booting | 1 |
-| ✅ | Install APK | 1056206 bytes, runtime permissions granted |
+| ✅ | Install APK | 1067494 bytes, runtime permissions granted |
 | ✅ | Launch MainActivity | Complete |
 | ✅ | Dashboard renders | app bar title and content present |
+| ✅ | Dashboard offers one activation card | Enable 4 permissions |
+| ✅ | Permission request shows the system prompt | Allow PhoneCare Diagnostics to access this device’s location? |
+| ✅ | Permissions granted from the prompts | 3 system prompt(s) accepted |
+| ✅ | Granting access turns the card into a live state | 3 prompt(s) accepted; card now says 'All features active' |
+| ℹ️ | Dashboard shows a measured signal after the read | no dBm value on this emulator image |
 | ✅ | Tab Home → Dashboard |  |
 | ✅ | Tab Diagnose → Diagnostics |  |
 | ✅ | Tab Network → Network |  |
@@ -54,9 +59,10 @@
 | ✅ | Settings back returns to More |  |
 | ✅ | Privacy & permissions opens |  |
 | ✅ | Privacy & permissions back returns to More |  |
-| ✅ | Permission request shows the system prompt | Allow PhoneCare Diagnostics to access this device’s location? |
-| ✅ | Permissions granted from the prompts | 2 system prompt(s) accepted |
+| ℹ️ | Permission request shows the system prompt | permissions already held |
 | ✅ | Cellular read returns values or a stated reason | measured |
+| ✅ | Wi-Fi fills itself in without a tap | first reading '2.4 GHz' |
+| ❌ | App data names its real source or the exact setting | settings route offered, not guessed |
 | ✅ | Guide detail opens | battery-health-decline |
 | ✅ | Guide back returns to the list |  |
 | ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
@@ -72,6 +78,9 @@
 ## Screenshots
 
 - `01-dashboard.png`
+- `01b-activation.png`
+- `25-permission-dialog.png`
+- `01c-activated.png`
 - `tab-home.png`
 - `tab-diagnose.png`
 - `tab-network.png`
@@ -95,8 +104,8 @@
 - `18-methodology.png`
 - `19-settings.png`
 - `20-privacy-permissions.png`
-- `25-permission-dialog.png`
 - `26-cellular-read.png`
+- `27-wifi-auto.png`
 - `24-guide-detail.png`
 - `23-guides-search.png`
 - `26-full-check.png`

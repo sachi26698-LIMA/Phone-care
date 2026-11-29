@@ -8,7 +8,7 @@
     {
       "status": "pass",
       "name": "Install APK",
-      "detail": "1056206 bytes, runtime permissions granted"
+      "detail": "1067494 bytes, runtime permissions granted"
     },
     {
       "status": "pass",
@@ -19,6 +19,31 @@
       "status": "pass",
       "name": "Dashboard renders",
       "detail": "app bar title and content present"
+    },
+    {
+      "status": "pass",
+      "name": "Dashboard offers one activation card",
+      "detail": "Enable 4 permissions"
+    },
+    {
+      "status": "pass",
+      "name": "Permission request shows the system prompt",
+      "detail": "Allow PhoneCare Diagnostics to access this device\u2019s location?"
+    },
+    {
+      "status": "pass",
+      "name": "Permissions granted from the prompts",
+      "detail": "3 system prompt(s) accepted"
+    },
+    {
+      "status": "pass",
+      "name": "Granting access turns the card into a live state",
+      "detail": "3 prompt(s) accepted; card now says 'All features active'"
+    },
+    {
+      "status": "soft",
+      "name": "Dashboard shows a measured signal after the read",
+      "detail": "no dBm value on this emulator image"
     },
     {
       "status": "pass",
@@ -226,19 +251,24 @@
       "detail": ""
     },
     {
-      "status": "pass",
+      "status": "soft",
       "name": "Permission request shows the system prompt",
-      "detail": "Allow PhoneCare Diagnostics to access this device\u2019s location?"
-    },
-    {
-      "status": "pass",
-      "name": "Permissions granted from the prompts",
-      "detail": "2 system prompt(s) accepted"
+      "detail": "permissions already held"
     },
     {
       "status": "pass",
       "name": "Cellular read returns values or a stated reason",
       "detail": "measured"
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi fills itself in without a tap",
+      "detail": "first reading '2.4 GHz'"
+    },
+    {
+      "status": "fail",
+      "name": "App data names its real source or the exact setting",
+      "detail": "settings route offered, not guessed"
     },
     {
       "status": "pass",
@@ -298,6 +328,9 @@
   ],
   "shots": [
     "01-dashboard.png",
+    "01b-activation.png",
+    "25-permission-dialog.png",
+    "01c-activated.png",
     "tab-home.png",
     "tab-diagnose.png",
     "tab-network.png",
@@ -321,8 +354,8 @@
     "18-methodology.png",
     "19-settings.png",
     "20-privacy-permissions.png",
-    "25-permission-dialog.png",
     "26-cellular-read.png",
+    "27-wifi-auto.png",
     "24-guide-detail.png",
     "23-guides-search.png",
     "26-full-check.png",
@@ -332,6 +365,6 @@
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{a996c3a u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{a0eaa8e u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }
