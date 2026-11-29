@@ -583,6 +583,23 @@ def main() -> int:
                         shot("28c-app-size")
                 if header_is("Storage"):
                     back()
+
+                # The privacy screen is the app's own claim about what it can read; after a real
+                # grant it must say so instead of repeating the old state.
+                tap("More", bottom_most=True)
+                wait_for("More", 12)
+                if tap("Privacy & permissions", scroll=4, above_nav=True):
+                    wait_for_header("Privacy & permissions", 12)
+                    texts = [t for t, *_ in nodes(dump())]
+                    usage_row = any("usage access" in t.lower() for t in texts)
+                    granted_now = any(t.strip().lower() == "granted" for t in texts)
+                    record("pass" if usage_row and granted_now else "fail",
+                           "Privacy screen reflects the usage-access grant",
+                           "row reads granted after the system toggle" if usage_row and granted_now
+                           else f"usage_row={usage_row} granted={granted_now}")
+                    shot("28d-privacy-after-grant")
+                    back()
+                    wait_for_header("More", 12)
         else:
             back()
         wait_for_header("Diagnose", 12)
