@@ -114,6 +114,23 @@ Workflow: `.github/workflows/android-debug-apk.yml`. Latest run on `arena/45529a
 - pull-request run: [43191704293](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/43191704293) — **success**
 - every step green: checkout → JDK 17 → locate SDK → install `platforms;android-35` + `build-tools;35.0.0` → Gradle 8.9 → **unit tests** → **assembleDebug** → **verify** → upload
 
+### Phase 8 emulator validation — feature activation
+
+Run [46243144944](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/46243144944) — **success**
+
+| Field | Value |
+| --- | --- |
+| Walk steps | **72: 69 pass, 0 fail**, 3 informational notes |
+| Screenshots | 40 (`docs/testing/evidence/emulator/`) |
+| APK | 1,067,730 bytes, sha256 `192642fc…edfde838` |
+| Device | API 34 x86_64 emulator, 360x640 dp — **not a physical handset** |
+| Unit tests | `tests=5 failures=0 skipped=0` |
+| Engine checks | 30/30 |
+
+This run granted every feature permission from one dashboard card (3 system prompts), read Wi-Fi
+without a tap, and showed a measured per-app size of **1.1 MB** once usage access was granted. What
+changed and what still cannot be read: **[PHASE8-FEATURE-ACTIVATION.md](PHASE8-FEATURE-ACTIVATION.md)**.
+
 ### Phase 7 emulator validation
 
 Run [43276811143](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/43276811143) — **success**

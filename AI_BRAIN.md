@@ -981,6 +981,40 @@ cards, two competing primary buttons, guide search that could not find "Wi-Fi" f
 results hidden behind the keyboard, and a bottom navigation that stretched edge to edge on tablets.
 The lesson recorded in `Layout.flexSpacer`: a bare `View` is never a safe spacer.
 
+### 16.4c Phase 8 — activating what the phone can actually measure
+
+The Phase 7 app opened every screen but left permission-gated rows as prose: `not read`,
+`unavailable`, and a literal `SSID hidden without location`. Phase 8 removed the excuses that were
+not platform limits.
+
+- **One tap grants everything.** `PermissionManager` models `Feature.CELLULAR` and
+  `Feature.WIFI_IDENTITY` instead of raw strings; the dashboard card requests the whole set in one
+  batch and flips to a live `All features active` state. Granting then triggers a read, so the
+  result is visible in the same interaction.
+- **Two blockers, not one.** "Permission denied" and "location switched off for the whole device"
+  produce the same empty card but need different fixes. The app now detects both, names the one in
+  play, and deep-links to `ACTION_LOCATION_SOURCE_SETTINGS`.
+- **`ACCESS_COARSE_LOCATION` is mandatory** next to fine location on Android 12+, otherwise the
+  precise grant never lands — and the emulator's location dialog defaults to *Approximate*, so the
+  walker taps *Precise* before *While using the app*.
+- **`PACKAGE_USAGE_STATS` must be declared** to appear in Settings ▸ Usage access at all. The first
+  version opened the screen correctly and the app was simply absent from the list; only running it
+  showed that. Declaring it makes the per-app size readable (`1.1 MB` on the emulator).
+- **`0 B` is a measurement**, not a missing value: `bytes()` used to print an em dash for zero.
+- **`not read` ≠ `not reported`.** Once a read has run and the phone returned nothing, saying "not
+  read" is false. Both states now exist.
+- **Read-on-open.** Wi-Fi needs no dialog, so that screen reads itself instead of asking for a tap;
+  a header `Read now` control re-reads any screen, with an indeterminate progress line while busy.
+
+Measured on the emulator: 72 steps, 69 pass, 0 fail, 40 screenshots, run 46243144944.
+Report: `docs/testing/PHASE8-FEATURE-ACTIVATION.md`.
+
+Test-harness lessons worth keeping: a blind second tap after a slow screen lands somewhere else and
+cascades (18 false failures from one mistimed tap); counting `BACK` presses to leave system Settings
+loses the app; and a grant must be read back from the system (`cmd appops get`), never inferred from
+a tap that looked like a switch. Assertions must also never be able to skip silently — an
+unreachable screen has to fail, not vanish.
+
 ### 16.5 Honest gaps
 
 - No device or emulator run: no screenshot comparison at equivalent sizes has been performed.
@@ -998,6 +1032,7 @@ The lesson recorded in `Layout.flexSpacer`: a bare `View` is never a safe spacer
 | Contract + parity | **67/67** |
 | Parity audit | 20 routes, 24 screens, 6 API routes, all accounted for |
 | Website typecheck / build | clean |
-| APK | 1,056,206 bytes, sha256 `27e97ef5…ef56f3bb`, run 43276811143 |
-| Emulator walkthrough | **57/59 checks pass, 0 fail, 32 screenshots** (API 34, 360x640 dp) |
+| APK | 1,067,730 bytes, sha256 `192642fc…edfde838`, run 46243144944 |
+| Emulator walkthrough | **69/72 checks pass, 0 fail, 40 screenshots** (API 34, 360x640 dp) |
+| Feature permissions | granted from one card in 3 system prompts; usage access read back from the system |
 | Physical device walkthrough | **NOT RUN** — no handset here |

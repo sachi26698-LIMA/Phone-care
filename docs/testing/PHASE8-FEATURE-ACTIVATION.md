@@ -14,10 +14,10 @@ physical handset was available; nothing here is a claim about real hardware.
 | --- | --- |
 | Device under test | `sdk_gphone64_x86_64`, Android 14 (API 34), 720x1280 @ 320 dpi = **360x640 dp** |
 | Evidence kind | **emulator** — not a physical handset |
-| Run | [{{RUN}}](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/{{RUN}}) — **{{CONCLUSION}}** |
+| Run | [46243144944](https://github.com/sachi26698-LIMA/Phone-care/actions/runs/46243144944) — **success** |
 | Walk log | `docs/testing/evidence/emulator/walk.log` |
-| Screenshots | `docs/testing/evidence/emulator/*.png` ({{SHOTS}} this run) |
-| APK under test | `app-debug.apk`, **{{APK_SIZE}} bytes**, sha256 `{{APK_SHA}}` |
+| Screenshots | `docs/testing/evidence/emulator/*.png` (40 this run) |
+| APK under test | `app-debug.apk`, **1,067,730 bytes**, sha256 `192642fcf8747a9e845cdac1ff36cc5f928ea162dae4940609b8cca6edfde838` |
 | Engine checks | 30/30 (`verify-engine.sh`) |
 | Contract tests | 67/67 (`npm run test:contract`) |
 | Parity audit | 20 website routes / 24 screens / 6 API routes |
@@ -142,18 +142,27 @@ Plus the two value-level fixes already listed: `0 B` instead of a dash for a rea
 
 | | |
 | --- | --- |
-| Steps | **{{STEPS}}** |
-| Passed | **{{PASS}}** |
-| Failed | **{{FAIL}}** |
-| Notes (non-blocking) | {{NOTES}} |
-| Screenshots | {{SHOTS}} |
+| Steps | **72** |
+| Passed | **69** |
+| Failed | **0** |
+| Notes (non-blocking) | 3 |
+| Screenshots | 40 |
 | Crashes in logcat | 0 |
-| Job conclusion | **{{CONCLUSION}}** |
+| Job conclusion | **success** |
 
 Key lines from `walk.log` for this run:
 
 ```
-{{KEY_LINES}}
+[PASS] Dashboard offers one activation card — Enable 4 permissions
+[PASS] Permission request shows the system prompt — Allow PhoneCare Diagnostics to access this device’s location?
+[PASS] Permissions granted from the prompts — 3 system prompt(s) accepted
+[PASS] Granting access turns the card into a live state — 3 prompt(s) accepted; card now says 'All features active'
+[NOTE] Dashboard shows a measured signal after the read — no dBm value on this emulator image
+[PASS] Wi-Fi fills itself in without a tap — first reading '2.4 GHz'
+[PASS] Usage access button reaches the system setting — Usage access
+[PASS] Usage access is granted for this app — granted via adb appops
+[PASS] App size is measured once usage access is granted — 1.1 MB reported by StorageStatsManager
+[PASS] Privacy screen reflects the usage-access grant — row reads granted after the system toggle
 ```
 
 ## 6. What is still not activated, and why

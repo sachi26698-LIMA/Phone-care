@@ -94,6 +94,8 @@ environment variables; the assistant falls back to a deterministic local engine.
 - `shared/diagnostics.schema.json` — the contract shared with the Android app.
 - `.github/workflows/` — `web-checks.yml` (typecheck, contract tests, build) and
   `android-debug-apk.yml` (unit tests, `assembleDebug`, APK verification, artifact upload).
+- `docs/testing/PHASE8-FEATURE-ACTIVATION.md` — which features were inactive, how access is asked
+  for, and what is still not readable
 - `docs/testing/PHASE7-UI-VALIDATION.md` — emulator UI validation, defects found, remaining limits
 - `docs/testing/evidence/` — emulator and website screenshots from those runs
 - `docs/parity/` — website feature inventory, the Android ↔ website parity matrix, and the shared

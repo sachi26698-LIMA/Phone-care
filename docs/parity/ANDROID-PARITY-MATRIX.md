@@ -17,7 +17,7 @@ Legend for limitations: **API** = Android does not expose it; **WEB** = browser-
 | `/diagnostics` | Diagnostics hub | 8-module list with live summaries | hardware values per module | — | emulator PASS · physical **NOT RUN** |
 | `/diagnostics/device` | Device identity | model/OS/screen | RAM, ABI, cores, uptime, security patch | WEB cannot read most of it | emulator PASS · physical **NOT RUN** |
 | `/diagnostics/battery` | Battery & health | level, charging state | voltage, charge counter, current, health flag, temperature | WEB: Chromium only, no health/current | emulator PASS · physical **NOT RUN** |
-| `/diagnostics/storage` | Storage | free space estimate | real `StatFs` totals per volume, cache size | WEB: quota only, not disk | emulator PASS · physical **NOT RUN** |
+| `/diagnostics/storage` | Storage | free space estimate | real `StatFs` totals per volume, cache size, own app size via usage access | WEB: quota only, not disk | emulator PASS · physical **NOT RUN** |
 | `/diagnostics/network` | Network hub + Cellular/Wi-Fi | transport, latency hints | modem RSRP/RSRQ/SINR/band, Wi-Fi RSSI/link speed/gateway/DNS | WEB: no radio data at all | emulator PASS · physical **NOT RUN** |
 | `/network/quality` | Internet quality | probes, transfers, validity, score | gateway TCP probe, transition counts | same server dependency | emulator PASS · engine 30/30 · physical **NOT RUN** |
 | `/network/survey` | Indoor survey | rooms, 3-sample minimum, best/worst | optional typed dBm, native latency | — | emulator PASS · physical **NOT RUN** |
