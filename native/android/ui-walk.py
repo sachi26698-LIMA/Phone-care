@@ -385,6 +385,21 @@ def main() -> int:
                else "app did not come back to the expected screen")
         return ok
 
+    def return_to(title: str, tries: int = 3) -> bool:
+        """Press Back until the named header really is on screen.
+
+        The old loop pressed Back once per screen and trusted the result. When a slow screen opened
+        late, that single press left the walk one level too deep and every later row tap measured
+        the wrong screen — eighteen cascading failures from one mistimed tap.
+        """
+        if header_is(title):
+            return True
+        for _ in range(tries):
+            back()
+            if wait_for_header(title, 6):
+                return True
+        return False
+
     # --- activation: one tap asks for everything, then the dashboard shows real numbers ----
     def activation_button() -> str | None:
         for attempt in range(3):
@@ -441,27 +456,33 @@ def main() -> int:
     for tab_label, hub_title, rows in HUBS:
         tap(tab_label, bottom_most=True)
         wait_for(hub_title, 12)
+        time.sleep(0.6)  # let the hub settle before the first row tap
         for row, expected in rows:
             n += 1
             prefix = f"{n:02d}"
+            if not header_is(hub_title):
+                # never start a row from the wrong screen
+                if not return_to(hub_title):
+                    tap(tab_label, bottom_most=True)
+                    wait_for(hub_title, 12)
             tapped = tap(row, scroll=5, above_nav=True)
-            shown = wait_for_header(expected, 8) if tapped else False
+            shown = wait_for_header(expected, 12) if tapped else False
             if tapped and not shown:  # one retry: the row may have shifted while settling
                 adb("shell", "input", "swipe", str(screen_size()[0] // 2), str(int(screen_size()[1] * 0.6)),
                     str(screen_size()[0] // 2), str(screen_size()[1] // 2), "250")
                 time.sleep(0.8)
                 if tap(row, above_nav=True):
-                    shown = wait_for_header(expected, 12)
+                    shown = wait_for_header(expected, 15)
             if not tapped and not shown:
                 record("fail", f"{row} opens", "row never scrolled into view above the bottom nav")
+                return_to(hub_title)
                 continue
             record("pass" if shown else "fail", f"{row} opens",
                    "" if shown else f"header {expected!r} not found")
             if shown:
                 time.sleep(1.2)
                 shot(f"{prefix}-{slug(row)}")
-            back()
-            returned = wait_for_header(hub_title, 12)
+            returned = return_to(hub_title)
             record("pass" if returned else "fail", f"{row} back returns to {hub_title}",
                    "" if returned else "hub title missing after back")
 
@@ -641,6 +662,8 @@ def main() -> int:
             wait_for_header("Diagnose", 12)
 
     # --- guide detail ----------------------------------------------------------------
+    if not ensure_app():
+        record("fail", "App is in front before the guide tests", "focus was not PhoneCare")
     tap("More", bottom_most=True)
     wait_for("More", 10)
     if tap("Guides", scroll=4, above_nav=True):
