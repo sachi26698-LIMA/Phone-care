@@ -353,7 +353,8 @@ object DeviceData {
     // -------------------------------------------------------------- formatting
 
     fun bytes(value: Long): String {
-        if (value <= 0) return "—"
+        if (value < 0) return "—"
+        if (value == 0L) return "0 B"
         val units = listOf("B", "KB", "MB", "GB", "TB")
         var size = value.toDouble()
         var unit = 0

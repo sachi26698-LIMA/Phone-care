@@ -31,37 +31,6 @@ fun dashboardScreen(host: Host): View {
         "Check your real health.",
         "The same nine modules as the website, plus modem, Wi-Fi and thermal readings only a phone can take.",
     ) {
-        addView(
-            Ui.card(context) {
-                addView(Ui.text(context, "Full check", Type.SECTION, Tokens.TEXT, bold = true))
-                addView(
-                    Ui.body(
-                        context,
-                        "Cellular, Wi-Fi, latency, throughput and stability in one run. Takes about 30 seconds " +
-                            "and saves a signed-off report you can export.",
-                    ).apply { setPadding(0, Tokens.dp(context, 4), 0, Tokens.dp(context, Tokens.SPACE_S)) },
-                )
-                addView(
-                    Ui.primaryButton(context, if (host.isRunning()) "Running…" else "Run full check") {
-                        runFullCheck(host)
-                    }.apply { isEnabled = !host.isRunning() },
-                )
-                addView(
-                    Ui.secondaryButton(context, "Open network lab") { host.navigate(Screen.NETWORK_HUB) },
-                )
-                state.lastRunAt?.let {
-                    addView(
-                        Ui.text(
-                            context,
-                            "Last full check: ${relative(it)} · ${state.runsCompleted} run(s) this session",
-                            Type.LABEL,
-                            Tokens.TEXT_FAINT,
-                        ),
-                    )
-                }
-            },
-        )
-
         // Permission state first: on a fresh install this is the one thing standing between the
         // user and every reading the phone can actually take.
         val missing = host.permissions.missingPermissions()
@@ -74,7 +43,7 @@ fun dashboardScreen(host: Host): View {
                         Ui.body(
                             context,
                             if (missing.isNotEmpty()) {
-                                "Android hides cell signal, carrier and the Wi-Fi name behind two dialogs. " +
+                                "Android hides cell signal, carrier and the Wi-Fi name behind system prompts. " +
                                     "Grant access and these cards fill with measured values — nothing else changes."
                             } else {
                                 "Access is granted, but device location is switched off. Android hides cell identity " +
@@ -125,6 +94,37 @@ fun dashboardScreen(host: Host): View {
             )
         }
 
+        addView(
+            Ui.card(context) {
+                addView(Ui.text(context, "Full check", Type.SECTION, Tokens.TEXT, bold = true))
+                addView(
+                    Ui.body(
+                        context,
+                        "Cellular, Wi-Fi, latency, throughput and stability in one run. Takes about 30 seconds " +
+                            "and saves a signed-off report you can export.",
+                    ).apply { setPadding(0, Tokens.dp(context, 4), 0, Tokens.dp(context, Tokens.SPACE_S)) },
+                )
+                addView(
+                    Ui.primaryButton(context, if (host.isRunning()) "Running…" else "Run full check") {
+                        runFullCheck(host)
+                    }.apply { isEnabled = !host.isRunning() },
+                )
+                addView(
+                    Ui.secondaryButton(context, "Open network lab") { host.navigate(Screen.NETWORK_HUB) },
+                )
+                state.lastRunAt?.let {
+                    addView(
+                        Ui.text(
+                            context,
+                            "Last full check: ${relative(it)} · ${state.runsCompleted} run(s) this session",
+                            Type.LABEL,
+                            Tokens.TEXT_FAINT,
+                        ),
+                    )
+                }
+            },
+        )
+
         addView(Ui.sectionLabel(context, "At a glance"))
         addView(
             Ui.card(context) {
@@ -148,8 +148,14 @@ fun dashboardScreen(host: Host): View {
                             "Signal",
                             state.rsrpDbm?.let { "%.0f dBm".format(it) }
                                 ?: wifiRssi(state)?.let { "%.0f dBm".format(it) }
-                                ?: "not read",
-                            state.cellular?.rat ?: state.wifi?.band,
+                                // "not read" and "read, but the phone reported nothing" are
+                                // different facts and must not look the same.
+                                ?: if (state.cellular != null || state.wifi != null) {
+                                    "not reported"
+                                } else {
+                                    "not read"
+                                },
+                            state.cellular?.rat ?: state.wifi?.band ?: "tap Read now",
                         ),
                     ),
                 )

@@ -117,7 +117,7 @@ fun storageScreen(host: Host): View {
         // it, only the settings screen, so the card explains that instead of showing a zero.
         val appBytes = host.appDataBytes()
         addView(
-            Ui.cardWithHeader(context, "App data", "Installed size and cache") {
+            Ui.cardWithHeader(context, "PhoneCare data", "Installed size and cache") {
                 if (appBytes != null) {
                     addView(Pages.statPair(
                         context,

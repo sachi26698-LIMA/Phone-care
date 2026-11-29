@@ -497,14 +497,18 @@ def main() -> int:
     wait_for("Diagnose", 12)
     if tap("Storage", scroll=4, above_nav=True):
         wait_for_header("Storage", 12)
+        w_px, h_px = screen_size()
+        adb("shell", "input", "swipe", str(w_px // 2), str(int(h_px * 0.75)),
+            str(w_px // 2), str(int(h_px * 0.35)), "300")
+        time.sleep(1.2)
         texts = [t for t, *_ in nodes(dump())]
-        card = any(t.strip().lower() == "app data" for t in texts)
+        card = any("phonecare data" in t.lower() for t in texts)
         granted_bytes = [t for t in texts if "StorageStatsManager" in t]
         offered = [t for t in texts if "open usage access" in t.lower()]
         record("pass" if card and (granted_bytes or offered) else "fail",
                "App data names its real source or the exact setting",
                "measured size shown" if granted_bytes else "settings route offered, not guessed")
-        if offered and tap(offered[0]):
+        if offered and tap("Open usage access", scroll=2):
             time.sleep(2.0)
             opening = [t for t, *_ in nodes(dump()) if re.search(r"usage access", t, re.I)]
             record("pass" if opening else "soft",
