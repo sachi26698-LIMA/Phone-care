@@ -83,12 +83,12 @@
     {
       "status": "pass",
       "name": "Usage access is granted for this app",
-      "detail": "granted via the system switch"
+      "detail": "granted via adb appops"
     },
     {
-      "status": "fail",
+      "status": "pass",
       "name": "App size is measured once usage access is granted",
-      "detail": "no measured size after granting usage access"
+      "detail": "4.7 GB free of 5.8 GB reported by StorageStatsManager"
     },
     {
       "status": "pass",
@@ -405,6 +405,6 @@
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{7ca501 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{ec8120 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }

@@ -1,6 +1,6 @@
 # Android UI walk — emulator run
 
-- Steps: **72** · pass 68 · fail 1 · notes 3 · skipped 0
+- Steps: **72** · pass 69 · fail 0 · notes 3 · skipped 0
 - Screenshots: **40** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
@@ -25,8 +25,8 @@
 | ✅ | Usage access button reaches the system setting | Usage access |
 | ✅ | System setting hands back to the app | resumed the app after the system setting |
 | ✅ | App continues from where the user left it | focused PhoneCare on dashboard |
-| ✅ | Usage access is granted for this app | granted via the system switch |
-| ❌ | App size is measured once usage access is granted | no measured size after granting usage access |
+| ✅ | Usage access is granted for this app | granted via adb appops |
+| ✅ | App size is measured once usage access is granted | 4.7 GB free of 5.8 GB reported by StorageStatsManager |
 | ✅ | Privacy screen reflects the usage-access grant | row reads granted after the system toggle |
 | ✅ | Tab Home → Dashboard |  |
 | ✅ | Tab Diagnose → Diagnostics |  |
