@@ -193,7 +193,12 @@
     {
       "status": "fail",
       "name": "Settings opens",
-      "detail": "row never scrolled into view above the bottom nav"
+      "detail": "header 'Settings' not found"
+    },
+    {
+      "status": "fail",
+      "name": "Settings back returns to More",
+      "detail": "hub title missing after back"
     },
     {
       "status": "fail",
@@ -211,29 +216,49 @@
       "detail": "row not reachable"
     },
     {
-      "status": "fail",
-      "name": "Guides opens from More",
-      "detail": "row missing"
+      "status": "pass",
+      "name": "Back in the app",
+      "detail": "resumed the app after the system setting"
     },
     {
-      "status": "fail",
+      "status": "pass",
+      "name": "Guide detail opens",
+      "detail": "battery-health-decline"
+    },
+    {
+      "status": "pass",
+      "name": "Guide back returns to the list",
+      "detail": ""
+    },
+    {
+      "status": "pass",
       "name": "Guide search filters results",
-      "detail": "field=True no-match-shown=False visible=['by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see4', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see4']"
+      "detail": "field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti'"
     },
     {
-      "status": "fail",
-      "name": "Dashboard content present",
-      "detail": "no 'Full check' card after returning Home"
+      "status": "pass",
+      "name": "Permission dialog shown",
+      "detail": "Every reading this phone allows is unlocked. Use \u201cRead now\u201d in the header any ti"
     },
     {
-      "status": "fail",
-      "name": "Run full check button present",
-      "detail": "primary button not found"
+      "status": "pass",
+      "name": "Permission granted from the dialog",
+      "detail": "tapped the system prompt"
     },
     {
-      "status": "skip",
+      "status": "pass",
+      "name": "Full check reports progress or results",
+      "detail": "on-screen measurement text present"
+    },
+    {
+      "status": "pass",
       "name": "Export opens the system share sheet",
-      "detail": "no saved report on a freshly cleared profile"
+      "detail": "No recommended people to share with"
+    },
+    {
+      "status": "pass",
+      "name": "Settings save round-trips",
+      "detail": "confirmation shown"
     },
     {
       "status": "soft",
@@ -273,12 +298,16 @@
     "07-display.png",
     "08-touch.png",
     "09-performance.png",
+    "24-guide-detail.png",
     "23-guides-search.png",
+    "25-permission-dialog.png",
+    "26-full-check.png",
+    "27-export-sheet.png",
     "28-system-dark-mode.png",
     "29-wide-layout.png"
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{42cee3a u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{f5f654b u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }

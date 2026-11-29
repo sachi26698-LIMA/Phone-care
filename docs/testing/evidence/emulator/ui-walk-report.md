@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **51** · pass 30 · fail 18 · notes 2 · skipped 1
-- Screenshots: **19** in this folder
+- Steps: **56** · pass 39 · fail 15 · notes 2 · skipped 0
+- Screenshots: **23** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -47,15 +47,20 @@
 | ❌ | Guides opens | row never scrolled into view above the bottom nav |
 | ❌ | Assistant opens | row never scrolled into view above the bottom nav |
 | ❌ | Methodology opens | row never scrolled into view above the bottom nav |
-| ❌ | Settings opens | row never scrolled into view above the bottom nav |
+| ❌ | Settings opens | header 'Settings' not found |
+| ❌ | Settings back returns to More | hub title missing after back |
 | ❌ | Privacy & permissions opens | row never scrolled into view above the bottom nav |
 | ❌ | Cellular diagnostics opens for the permission test | row not reachable |
 | ❌ | Wi-Fi diagnostics opens for the auto-read test | row not reachable |
-| ❌ | Guides opens from More | row missing |
-| ❌ | Guide search filters results | field=True no-match-shown=False visible=['by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see4', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by to see see see see see see see seewifi see see see4'] |
-| ❌ | Dashboard content present | no 'Full check' card after returning Home |
-| ❌ | Run full check button present | primary button not found |
-| ⏭️ | Export opens the system share sheet | no saved report on a freshly cleared profile |
+| ✅ | Back in the app | resumed the app after the system setting |
+| ✅ | Guide detail opens | battery-health-decline |
+| ✅ | Guide back returns to the list |  |
+| ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
+| ✅ | Permission dialog shown | Every reading this phone allows is unlocked. Use “Read now” in the header any ti |
+| ✅ | Permission granted from the dialog | tapped the system prompt |
+| ✅ | Full check reports progress or results | on-screen measurement text present |
+| ✅ | Export opens the system share sheet | No recommended people to share with |
+| ✅ | Settings save round-trips | confirmation shown |
 | ℹ️ | System dark mode captured | the app must stay light; compare 01-dashboard |
 | ✅ | Wide layout still renders the dashboard | 1600x1000 @ 160 dpi (800x500 dp) |
 | ✅ | No uncaught exceptions in logcat | clean run |
@@ -79,6 +84,10 @@
 - `07-display.png`
 - `08-touch.png`
 - `09-performance.png`
+- `24-guide-detail.png`
 - `23-guides-search.png`
+- `25-permission-dialog.png`
+- `26-full-check.png`
+- `27-export-sheet.png`
 - `28-system-dark-mode.png`
 - `29-wide-layout.png`
