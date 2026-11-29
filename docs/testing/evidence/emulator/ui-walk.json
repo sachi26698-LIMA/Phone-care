@@ -46,6 +46,56 @@
       "detail": "no dBm value on this emulator image"
     },
     {
+      "status": "soft",
+      "name": "Permission request shows the system prompt",
+      "detail": "permissions already held"
+    },
+    {
+      "status": "pass",
+      "name": "Cellular read returns values or a stated reason",
+      "detail": "measured"
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi fills itself in without a tap",
+      "detail": "first reading '2.4 GHz'"
+    },
+    {
+      "status": "pass",
+      "name": "Per-app size names its real source or the exact setting",
+      "detail": "settings route offered, not guessed"
+    },
+    {
+      "status": "pass",
+      "name": "Usage access button reaches the system setting",
+      "detail": "Usage access"
+    },
+    {
+      "status": "pass",
+      "name": "System setting hands back to the app",
+      "detail": "resumed the app after the system setting"
+    },
+    {
+      "status": "pass",
+      "name": "App continues from where the user left it",
+      "detail": "focused PhoneCare on dashboard"
+    },
+    {
+      "status": "pass",
+      "name": "Usage access is granted for this app",
+      "detail": "granted via the system switch"
+    },
+    {
+      "status": "fail",
+      "name": "App size is measured once usage access is granted",
+      "detail": "no measured size after granting usage access"
+    },
+    {
+      "status": "pass",
+      "name": "Privacy screen reflects the usage-access grant",
+      "detail": "row reads granted after the system toggle"
+    },
+    {
       "status": "pass",
       "name": "Tab Home \u2192 Dashboard",
       "detail": ""
@@ -141,84 +191,114 @@
       "detail": ""
     },
     {
-      "status": "fail",
+      "status": "pass",
       "name": "Compatibility opens",
-      "detail": "header 'Compatibility' not found"
-    },
-    {
-      "status": "fail",
-      "name": "Compatibility back returns to Diagnostics",
-      "detail": "hub title missing after back"
-    },
-    {
-      "status": "fail",
-      "name": "Cellular diagnostics opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Wi-Fi diagnostics opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Internet quality opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Indoor survey opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Troubleshoot opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Guides opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Assistant opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Methodology opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Settings opens",
-      "detail": "header 'Settings' not found"
-    },
-    {
-      "status": "fail",
-      "name": "Settings back returns to More",
-      "detail": "hub title missing after back"
-    },
-    {
-      "status": "fail",
-      "name": "Privacy & permissions opens",
-      "detail": "row never scrolled into view above the bottom nav"
-    },
-    {
-      "status": "fail",
-      "name": "Cellular diagnostics opens for the permission test",
-      "detail": "row not reachable"
-    },
-    {
-      "status": "fail",
-      "name": "Wi-Fi diagnostics opens for the auto-read test",
-      "detail": "row not reachable"
+      "detail": ""
     },
     {
       "status": "pass",
-      "name": "Back in the app",
-      "detail": "resumed the app after the system setting"
+      "name": "Compatibility back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Cellular diagnostics opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Cellular diagnostics back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi diagnostics opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi diagnostics back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Internet quality opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Internet quality back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Indoor survey opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Indoor survey back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Troubleshoot opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Troubleshoot back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guides opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guides back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Assistant opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Assistant back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Methodology opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Methodology back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Settings opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Settings back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Privacy & permissions opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Privacy & permissions back returns to More",
+      "detail": ""
     },
     {
       "status": "pass",
@@ -286,6 +366,12 @@
     "01b-activation.png",
     "25-permission-dialog.png",
     "01c-activated.png",
+    "26-cellular-read.png",
+    "27-wifi-auto.png",
+    "28-usage-access.png",
+    "28b-usage-toggle.png",
+    "28c-app-size.png",
+    "28d-privacy-after-grant.png",
     "tab-home.png",
     "tab-diagnose.png",
     "tab-network.png",
@@ -298,6 +384,17 @@
     "07-display.png",
     "08-touch.png",
     "09-performance.png",
+    "10-compatibility.png",
+    "11-cellular-diagnostics.png",
+    "12-wi-fi-diagnostics.png",
+    "13-internet-quality.png",
+    "14-indoor-survey.png",
+    "15-troubleshoot.png",
+    "16-guides.png",
+    "17-assistant.png",
+    "18-methodology.png",
+    "19-settings.png",
+    "20-privacy-permissions.png",
     "24-guide-detail.png",
     "23-guides-search.png",
     "25-permission-dialog.png",
@@ -308,6 +405,6 @@
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{f5f654b u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{7ca501 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }

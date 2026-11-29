@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **56** · pass 39 · fail 15 · notes 2 · skipped 0
-- Screenshots: **23** in this folder
+- Steps: **72** · pass 68 · fail 1 · notes 3 · skipped 0
+- Screenshots: **40** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -18,6 +18,16 @@
 | ✅ | Permissions granted from the prompts | 3 system prompt(s) accepted |
 | ✅ | Granting access turns the card into a live state | 3 prompt(s) accepted; card now says 'All features active' |
 | ℹ️ | Dashboard shows a measured signal after the read | no dBm value on this emulator image |
+| ℹ️ | Permission request shows the system prompt | permissions already held |
+| ✅ | Cellular read returns values or a stated reason | measured |
+| ✅ | Wi-Fi fills itself in without a tap | first reading '2.4 GHz' |
+| ✅ | Per-app size names its real source or the exact setting | settings route offered, not guessed |
+| ✅ | Usage access button reaches the system setting | Usage access |
+| ✅ | System setting hands back to the app | resumed the app after the system setting |
+| ✅ | App continues from where the user left it | focused PhoneCare on dashboard |
+| ✅ | Usage access is granted for this app | granted via the system switch |
+| ❌ | App size is measured once usage access is granted | no measured size after granting usage access |
+| ✅ | Privacy screen reflects the usage-access grant | row reads granted after the system toggle |
 | ✅ | Tab Home → Dashboard |  |
 | ✅ | Tab Diagnose → Diagnostics |  |
 | ✅ | Tab Network → Network |  |
@@ -37,22 +47,28 @@
 | ✅ | Touch back returns to Diagnostics |  |
 | ✅ | Performance opens |  |
 | ✅ | Performance back returns to Diagnostics |  |
-| ❌ | Compatibility opens | header 'Compatibility' not found |
-| ❌ | Compatibility back returns to Diagnostics | hub title missing after back |
-| ❌ | Cellular diagnostics opens | row never scrolled into view above the bottom nav |
-| ❌ | Wi-Fi diagnostics opens | row never scrolled into view above the bottom nav |
-| ❌ | Internet quality opens | row never scrolled into view above the bottom nav |
-| ❌ | Indoor survey opens | row never scrolled into view above the bottom nav |
-| ❌ | Troubleshoot opens | row never scrolled into view above the bottom nav |
-| ❌ | Guides opens | row never scrolled into view above the bottom nav |
-| ❌ | Assistant opens | row never scrolled into view above the bottom nav |
-| ❌ | Methodology opens | row never scrolled into view above the bottom nav |
-| ❌ | Settings opens | header 'Settings' not found |
-| ❌ | Settings back returns to More | hub title missing after back |
-| ❌ | Privacy & permissions opens | row never scrolled into view above the bottom nav |
-| ❌ | Cellular diagnostics opens for the permission test | row not reachable |
-| ❌ | Wi-Fi diagnostics opens for the auto-read test | row not reachable |
-| ✅ | Back in the app | resumed the app after the system setting |
+| ✅ | Compatibility opens |  |
+| ✅ | Compatibility back returns to Diagnostics |  |
+| ✅ | Cellular diagnostics opens |  |
+| ✅ | Cellular diagnostics back returns to Network |  |
+| ✅ | Wi-Fi diagnostics opens |  |
+| ✅ | Wi-Fi diagnostics back returns to Network |  |
+| ✅ | Internet quality opens |  |
+| ✅ | Internet quality back returns to Network |  |
+| ✅ | Indoor survey opens |  |
+| ✅ | Indoor survey back returns to Network |  |
+| ✅ | Troubleshoot opens |  |
+| ✅ | Troubleshoot back returns to Network |  |
+| ✅ | Guides opens |  |
+| ✅ | Guides back returns to More |  |
+| ✅ | Assistant opens |  |
+| ✅ | Assistant back returns to More |  |
+| ✅ | Methodology opens |  |
+| ✅ | Methodology back returns to More |  |
+| ✅ | Settings opens |  |
+| ✅ | Settings back returns to More |  |
+| ✅ | Privacy & permissions opens |  |
+| ✅ | Privacy & permissions back returns to More |  |
 | ✅ | Guide detail opens | battery-health-decline |
 | ✅ | Guide back returns to the list |  |
 | ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
@@ -72,6 +88,12 @@
 - `01b-activation.png`
 - `25-permission-dialog.png`
 - `01c-activated.png`
+- `26-cellular-read.png`
+- `27-wifi-auto.png`
+- `28-usage-access.png`
+- `28b-usage-toggle.png`
+- `28c-app-size.png`
+- `28d-privacy-after-grant.png`
 - `tab-home.png`
 - `tab-diagnose.png`
 - `tab-network.png`
@@ -84,6 +106,17 @@
 - `07-display.png`
 - `08-touch.png`
 - `09-performance.png`
+- `10-compatibility.png`
+- `11-cellular-diagnostics.png`
+- `12-wi-fi-diagnostics.png`
+- `13-internet-quality.png`
+- `14-indoor-survey.png`
+- `15-troubleshoot.png`
+- `16-guides.png`
+- `17-assistant.png`
+- `18-methodology.png`
+- `19-settings.png`
+- `20-privacy-permissions.png`
 - `24-guide-detail.png`
 - `23-guides-search.png`
 - `25-permission-dialog.png`
