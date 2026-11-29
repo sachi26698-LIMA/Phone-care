@@ -1,0 +1,410 @@
+{
+  "steps": [
+    {
+      "status": "pass",
+      "name": "Emulator finished booting",
+      "detail": "1"
+    },
+    {
+      "status": "pass",
+      "name": "Install APK",
+      "detail": "1067730 bytes, runtime permissions granted"
+    },
+    {
+      "status": "pass",
+      "name": "Launch MainActivity",
+      "detail": "Complete"
+    },
+    {
+      "status": "pass",
+      "name": "Dashboard renders",
+      "detail": "app bar title and content present"
+    },
+    {
+      "status": "pass",
+      "name": "Dashboard offers one activation card",
+      "detail": "Enable 4 permissions"
+    },
+    {
+      "status": "pass",
+      "name": "Permission request shows the system prompt",
+      "detail": "Allow PhoneCare Diagnostics to access this device\u2019s location?"
+    },
+    {
+      "status": "pass",
+      "name": "Permissions granted from the prompts",
+      "detail": "3 system prompt(s) accepted"
+    },
+    {
+      "status": "pass",
+      "name": "Granting access turns the card into a live state",
+      "detail": "3 prompt(s) accepted; card now says 'All features active'"
+    },
+    {
+      "status": "soft",
+      "name": "Dashboard shows a measured signal after the read",
+      "detail": "no dBm value on this emulator image"
+    },
+    {
+      "status": "soft",
+      "name": "Permission request shows the system prompt",
+      "detail": "permissions already held"
+    },
+    {
+      "status": "pass",
+      "name": "Cellular read returns values or a stated reason",
+      "detail": "measured"
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi fills itself in without a tap",
+      "detail": "first reading '2.4 GHz'"
+    },
+    {
+      "status": "pass",
+      "name": "Per-app size names its real source or the exact setting",
+      "detail": "settings route offered, not guessed"
+    },
+    {
+      "status": "pass",
+      "name": "Usage access button reaches the system setting",
+      "detail": "Usage access"
+    },
+    {
+      "status": "pass",
+      "name": "System setting hands back to the app",
+      "detail": "resumed the app after the system setting"
+    },
+    {
+      "status": "pass",
+      "name": "App continues from where the user left it",
+      "detail": "focused PhoneCare on dashboard"
+    },
+    {
+      "status": "pass",
+      "name": "Usage access is granted for this app",
+      "detail": "granted via adb appops"
+    },
+    {
+      "status": "pass",
+      "name": "App size is measured once usage access is granted",
+      "detail": "1.1 MB reported by StorageStatsManager"
+    },
+    {
+      "status": "pass",
+      "name": "Privacy screen reflects the usage-access grant",
+      "detail": "row reads granted after the system toggle"
+    },
+    {
+      "status": "pass",
+      "name": "Tab Home \u2192 Dashboard",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Tab Diagnose \u2192 Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Tab Network \u2192 Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Tab Results \u2192 Results",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Tab More \u2192 More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Device identity opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Device identity back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Battery & health opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Battery & health back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Storage opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Storage back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Temperature opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Temperature back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Display opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Display back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Touch opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Touch back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Performance opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Performance back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Compatibility opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Compatibility back returns to Diagnostics",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Cellular diagnostics opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Cellular diagnostics back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi diagnostics opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Wi-Fi diagnostics back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Internet quality opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Internet quality back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Indoor survey opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Indoor survey back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Troubleshoot opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Troubleshoot back returns to Network",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guides opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guides back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Assistant opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Assistant back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Methodology opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Methodology back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Settings opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Settings back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Privacy & permissions opens",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Privacy & permissions back returns to More",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guide detail opens",
+      "detail": "battery-health-decline"
+    },
+    {
+      "status": "pass",
+      "name": "Guide back returns to the list",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "name": "Guide search filters results",
+      "detail": "field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti'"
+    },
+    {
+      "status": "pass",
+      "name": "Permission dialog shown",
+      "detail": "Every reading this phone allows is unlocked. Use \u201cRead now\u201d in the header any ti"
+    },
+    {
+      "status": "pass",
+      "name": "Permission granted from the dialog",
+      "detail": "tapped the system prompt"
+    },
+    {
+      "status": "pass",
+      "name": "Full check reports progress or results",
+      "detail": "on-screen measurement text present"
+    },
+    {
+      "status": "pass",
+      "name": "Export opens the system share sheet",
+      "detail": "No recommended people to share with"
+    },
+    {
+      "status": "pass",
+      "name": "Settings save round-trips",
+      "detail": "confirmation shown"
+    },
+    {
+      "status": "soft",
+      "name": "System dark mode captured",
+      "detail": "the app must stay light; compare 01-dashboard"
+    },
+    {
+      "status": "pass",
+      "name": "Wide layout still renders the dashboard",
+      "detail": "1600x1000 @ 160 dpi (800x500 dp)"
+    },
+    {
+      "status": "pass",
+      "name": "No uncaught exceptions in logcat",
+      "detail": "clean run"
+    },
+    {
+      "status": "pass",
+      "name": "App process still alive at the end",
+      "detail": ""
+    }
+  ],
+  "shots": [
+    "01-dashboard.png",
+    "01b-activation.png",
+    "25-permission-dialog.png",
+    "01c-activated.png",
+    "26-cellular-read.png",
+    "27-wifi-auto.png",
+    "28-usage-access.png",
+    "28b-usage-toggle.png",
+    "28c-app-size.png",
+    "28d-privacy-after-grant.png",
+    "tab-home.png",
+    "tab-diagnose.png",
+    "tab-network.png",
+    "tab-results.png",
+    "tab-more.png",
+    "03-device-identity.png",
+    "04-battery-health.png",
+    "05-storage.png",
+    "06-temperature.png",
+    "07-display.png",
+    "08-touch.png",
+    "09-performance.png",
+    "10-compatibility.png",
+    "11-cellular-diagnostics.png",
+    "12-wi-fi-diagnostics.png",
+    "13-internet-quality.png",
+    "14-indoor-survey.png",
+    "15-troubleshoot.png",
+    "16-guides.png",
+    "17-assistant.png",
+    "18-methodology.png",
+    "19-settings.png",
+    "20-privacy-permissions.png",
+    "24-guide-detail.png",
+    "23-guides-search.png",
+    "25-permission-dialog.png",
+    "26-full-check.png",
+    "27-export-sheet.png",
+    "28-system-dark-mode.png",
+    "29-wide-layout.png"
+  ],
+  "notes": [
+    "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
+    "Foreground window after launch: mCurrentFocus=Window{f931935 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+  ]
+}
