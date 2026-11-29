@@ -438,54 +438,6 @@ def main() -> int:
     else:
         record("soft", "Dashboard offers one activation card", "access already held on this install")
 
-    # --- five tabs -------------------------------------------------------------------
-    for label, title in TABS:
-        ok = tap(label, bottom_most=True)
-        if not ok:
-            record("fail", f"Tab {label}", "label not found in the bottom navigation")
-            continue
-        shown = wait_for_header(title, 12) if title != "Dashboard" else wait_for("Run full check", 12)
-        record("pass" if shown else "fail", f"Tab {label} → {title}",
-               "" if shown else "expected title not found on screen")
-        if shown:
-            time.sleep(0.8)
-            shot(f"tab-{slug(label)}")
-
-    # --- every pushed screen, with back navigation -----------------------------------
-    n = 2
-    for tab_label, hub_title, rows in HUBS:
-        tap(tab_label, bottom_most=True)
-        wait_for(hub_title, 12)
-        time.sleep(0.6)  # let the hub settle before the first row tap
-        for row, expected in rows:
-            n += 1
-            prefix = f"{n:02d}"
-            if not header_is(hub_title):
-                # never start a row from the wrong screen
-                if not return_to(hub_title):
-                    tap(tab_label, bottom_most=True)
-                    wait_for(hub_title, 12)
-            tapped = tap(row, scroll=5, above_nav=True)
-            shown = wait_for_header(expected, 12) if tapped else False
-            if tapped and not shown:  # one retry: the row may have shifted while settling
-                adb("shell", "input", "swipe", str(screen_size()[0] // 2), str(int(screen_size()[1] * 0.6)),
-                    str(screen_size()[0] // 2), str(screen_size()[1] // 2), "250")
-                time.sleep(0.8)
-                if tap(row, above_nav=True):
-                    shown = wait_for_header(expected, 15)
-            if not tapped and not shown:
-                record("fail", f"{row} opens", "row never scrolled into view above the bottom nav")
-                return_to(hub_title)
-                continue
-            record("pass" if shown else "fail", f"{row} opens",
-                   "" if shown else f"header {expected!r} not found")
-            if shown:
-                time.sleep(1.2)
-                shot(f"{prefix}-{slug(row)}")
-            returned = return_to(hub_title)
-            record("pass" if returned else "fail", f"{row} back returns to {hub_title}",
-                   "" if returned else "hub title missing after back")
-
     # --- permission flow and a real cellular read ------------------------------------
     tap("Network", bottom_most=True)
     wait_for_header("Network", 12)
@@ -660,6 +612,58 @@ def main() -> int:
             back()
         if not header_is("More"):
             wait_for_header("Diagnose", 12)
+
+    # --- five tabs -------------------------------------------------------------------
+    for label, title in TABS:
+        ok = tap(label, bottom_most=True)
+        if not ok:
+            record("fail", f"Tab {label}", "label not found in the bottom navigation")
+            continue
+        shown = wait_for_header(title, 12) if title != "Dashboard" else wait_for("Run full check", 12)
+        record("pass" if shown else "fail", f"Tab {label} → {title}",
+               "" if shown else "expected title not found on screen")
+        if shown:
+            time.sleep(0.8)
+            shot(f"tab-{slug(label)}")
+
+    # --- every pushed screen, with back navigation -----------------------------------
+    n = 2
+    for tab_label, hub_title, rows in HUBS:
+        tap(tab_label, bottom_most=True)
+        wait_for(hub_title, 12)
+        time.sleep(0.6)  # let the hub settle before the first row tap
+        for row, expected in rows:
+            n += 1
+            prefix = f"{n:02d}"
+            if not header_is(hub_title):
+                # never start a row from the wrong screen
+                if not return_to(hub_title):
+                    recover_app()
+                    tap(tab_label, bottom_most=True)
+                    wait_for(hub_title, 12)
+            tapped = tap(row, scroll=5, above_nav=True)
+            # A blind second tap after a slow screen was worse than useless: it landed somewhere
+            # else and the next eight rows were then measured on the wrong page.
+            shown = wait_for_header(expected, 18) if tapped else False
+            if not tapped:
+                record("fail", f"{row} opens", "row never scrolled into view above the bottom nav")
+            else:
+                record("pass" if shown else "fail", f"{row} opens",
+                       "" if shown else f"header {expected!r} not found")
+            if shown:
+                time.sleep(1.2)
+                shot(f"{prefix}-{slug(row)}")
+                returned = return_to(hub_title)
+                record("pass" if returned else "fail", f"{row} back returns to {hub_title}",
+                       "" if returned else "hub title missing after back")
+            else:
+                returned = return_to(hub_title)
+            if not shown or not returned:
+                # Leave a known screen behind whatever happened above.
+                if not return_to(hub_title):
+                    recover_app()
+                    tap(tab_label, bottom_most=True)
+                    wait_for(hub_title, 12)
 
     # --- guide detail ----------------------------------------------------------------
     if not ensure_app():
