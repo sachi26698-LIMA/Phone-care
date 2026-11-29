@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **52** · pass 30 · fail 19 · notes 2 · skipped 1
-- Screenshots: **19** in this folder
+- Steps: **71** · pass 65 · fail 1 · notes 5 · skipped 0
+- Screenshots: **38** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -37,26 +37,45 @@
 | ✅ | Touch back returns to Diagnostics |  |
 | ✅ | Performance opens |  |
 | ✅ | Performance back returns to Diagnostics |  |
-| ❌ | Compatibility opens | header 'Compatibility' not found |
-| ❌ | Compatibility back returns to Diagnostics | hub title missing after back |
-| ❌ | Cellular diagnostics opens | row never scrolled into view above the bottom nav |
-| ❌ | Wi-Fi diagnostics opens | row never scrolled into view above the bottom nav |
-| ❌ | Internet quality opens | row never scrolled into view above the bottom nav |
-| ❌ | Indoor survey opens | row never scrolled into view above the bottom nav |
-| ❌ | Troubleshoot opens | row never scrolled into view above the bottom nav |
-| ❌ | Guides opens | row never scrolled into view above the bottom nav |
-| ❌ | Assistant opens | row never scrolled into view above the bottom nav |
-| ❌ | Methodology opens | row never scrolled into view above the bottom nav |
-| ❌ | Settings opens | row never scrolled into view above the bottom nav |
-| ❌ | Privacy & permissions opens | row never scrolled into view above the bottom nav |
-| ❌ | Cellular diagnostics opens for the permission test | row not reachable |
-| ❌ | Wi-Fi diagnostics opens for the auto-read test | row not reachable |
-| ❌ | Storage opens for the app-data test | row not reachable |
-| ❌ | Guides opens from More | row missing |
-| ❌ | Guide search filters results | field=True no-match-shown=False visible=['by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by0', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by1', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by2', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by3', 'by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by by bwifiy by by by by4'] |
-| ❌ | Dashboard content present | no 'Full check' card after returning Home |
-| ❌ | Run full check button present | primary button not found |
-| ⏭️ | Export opens the system share sheet | no saved report on a freshly cleared profile |
+| ✅ | Compatibility opens |  |
+| ✅ | Compatibility back returns to Diagnostics |  |
+| ✅ | Cellular diagnostics opens |  |
+| ✅ | Cellular diagnostics back returns to Network |  |
+| ✅ | Wi-Fi diagnostics opens |  |
+| ✅ | Wi-Fi diagnostics back returns to Network |  |
+| ✅ | Internet quality opens |  |
+| ✅ | Internet quality back returns to Network |  |
+| ✅ | Indoor survey opens |  |
+| ✅ | Indoor survey back returns to Network |  |
+| ✅ | Troubleshoot opens |  |
+| ✅ | Troubleshoot back returns to Network |  |
+| ✅ | Guides opens |  |
+| ✅ | Guides back returns to More |  |
+| ✅ | Assistant opens |  |
+| ✅ | Assistant back returns to More |  |
+| ✅ | Methodology opens |  |
+| ✅ | Methodology back returns to More |  |
+| ✅ | Settings opens |  |
+| ✅ | Settings back returns to More |  |
+| ✅ | Privacy & permissions opens |  |
+| ✅ | Privacy & permissions back returns to More |  |
+| ℹ️ | Permission request shows the system prompt | permissions already held |
+| ✅ | Cellular read returns values or a stated reason | measured |
+| ✅ | Wi-Fi fills itself in without a tap | first reading '2.4 GHz' |
+| ✅ | Per-app size names its real source or the exact setting | settings route offered, not guessed |
+| ✅ | Usage access button reaches the system setting | Usage access |
+| ℹ️ | Usage access toggle is labelled | no tracking row matched on this image |
+| ✅ | System setting hands back to the app | resumed the app after the system setting |
+| ❌ | App continues from where the user left it | focus lost |
+| ℹ️ | Usage access can be switched on for this app | app row or toggle not reachable on this image |
+| ✅ | Guide detail opens | battery-health-decline |
+| ✅ | Guide back returns to the list |  |
+| ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
+| ✅ | Permission dialog shown | Every reading this phone allows is unlocked. Use “Read now” in the header any ti |
+| ✅ | Permission granted from the dialog | tapped the system prompt |
+| ✅ | Full check reports progress or results | on-screen measurement text present |
+| ✅ | Export opens the system share sheet | No recommended people to share with |
+| ✅ | Settings save round-trips | confirmation shown |
 | ℹ️ | System dark mode captured | the app must stay light; compare 01-dashboard |
 | ✅ | Wide layout still renders the dashboard | 1600x1000 @ 160 dpi (800x500 dp) |
 | ✅ | No uncaught exceptions in logcat | clean run |
@@ -80,6 +99,25 @@
 - `07-display.png`
 - `08-touch.png`
 - `09-performance.png`
+- `10-compatibility.png`
+- `11-cellular-diagnostics.png`
+- `12-wi-fi-diagnostics.png`
+- `13-internet-quality.png`
+- `14-indoor-survey.png`
+- `15-troubleshoot.png`
+- `16-guides.png`
+- `17-assistant.png`
+- `18-methodology.png`
+- `19-settings.png`
+- `20-privacy-permissions.png`
+- `26-cellular-read.png`
+- `27-wifi-auto.png`
+- `28-usage-access.png`
+- `28b-usage-toggle.png`
+- `24-guide-detail.png`
 - `23-guides-search.png`
+- `25-permission-dialog.png`
+- `26-full-check.png`
+- `27-export-sheet.png`
 - `28-system-dark-mode.png`
 - `29-wide-layout.png`
