@@ -1,7 +1,7 @@
 # Android UI walk — emulator run
 
-- Steps: **71** · pass 65 · fail 1 · notes 5 · skipped 0
-- Screenshots: **38** in this folder
+- Steps: **72** · pass 68 · fail 0 · notes 4 · skipped 0
+- Screenshots: **39** in this folder
 - Device: Device: sdk_gphone64_x86_64 · Android 14 (API 34) · emulator, not physical hardware
 
 > Produced by `native/android/ui-walk.py` on a GitHub Actions emulator. This is emulator
@@ -64,10 +64,11 @@
 | ✅ | Wi-Fi fills itself in without a tap | first reading '2.4 GHz' |
 | ✅ | Per-app size names its real source or the exact setting | settings route offered, not guessed |
 | ✅ | Usage access button reaches the system setting | Usage access |
-| ℹ️ | Usage access toggle is labelled | no tracking row matched on this image |
+| ℹ️ | Usage access toggle is labelled | visible: Usage access \| Navigate up \| PhoneCare Diagnostics \| 0.1.0 \| Permit usage access \| Usage access allows an app to track what other apps you’re using and how often, as well as your c |
 | ✅ | System setting hands back to the app | resumed the app after the system setting |
-| ❌ | App continues from where the user left it | focus lost |
-| ℹ️ | Usage access can be switched on for this app | app row or toggle not reachable on this image |
+| ✅ | App continues from where the user left it | focused PhoneCare on dashboard |
+| ✅ | Usage access is granted for this app | granted via adb appops |
+| ✅ | Privacy screen reflects the usage-access grant | row reads granted after the system toggle |
 | ✅ | Guide detail opens | battery-health-decline |
 | ✅ | Guide back returns to the list |  |
 | ✅ | Guide search filters results | field accepted 'wifi'; Wi-Fi guide listed: 'Diagnosing slow Wi-Fi and laggy connecti' |
@@ -114,6 +115,7 @@
 - `27-wifi-auto.png`
 - `28-usage-access.png`
 - `28b-usage-toggle.png`
+- `28d-privacy-after-grant.png`
 - `24-guide-detail.png`
 - `23-guides-search.png`
 - `25-permission-dialog.png`

@@ -278,7 +278,7 @@
     {
       "status": "soft",
       "name": "Usage access toggle is labelled",
-      "detail": "no tracking row matched on this image"
+      "detail": "visible: Usage access | Navigate up | PhoneCare Diagnostics | 0.1.0 | Permit usage access | Usage access allows an app to track what other apps you\u2019re using and how often, as well as your c"
     },
     {
       "status": "pass",
@@ -286,14 +286,19 @@
       "detail": "resumed the app after the system setting"
     },
     {
-      "status": "fail",
+      "status": "pass",
       "name": "App continues from where the user left it",
-      "detail": "focus lost"
+      "detail": "focused PhoneCare on dashboard"
     },
     {
-      "status": "soft",
-      "name": "Usage access can be switched on for this app",
-      "detail": "app row or toggle not reachable on this image"
+      "status": "pass",
+      "name": "Usage access is granted for this app",
+      "detail": "granted via adb appops"
+    },
+    {
+      "status": "pass",
+      "name": "Privacy screen reflects the usage-access grant",
+      "detail": "row reads granted after the system toggle"
     },
     {
       "status": "pass",
@@ -388,6 +393,7 @@
     "27-wifi-auto.png",
     "28-usage-access.png",
     "28b-usage-toggle.png",
+    "28d-privacy-after-grant.png",
     "24-guide-detail.png",
     "23-guides-search.png",
     "25-permission-dialog.png",
@@ -398,6 +404,6 @@
   ],
   "notes": [
     "Device: sdk_gphone64_x86_64 \u00b7 Android 14 (API 34) \u00b7 emulator, not physical hardware",
-    "Foreground window after launch: mCurrentFocus=Window{617e6e7 u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
+    "Foreground window after launch: mCurrentFocus=Window{34e09a u0 app.phonecare.diagnostics/app.phonecare.diagnostics.MainActivity}"
   ]
 }
